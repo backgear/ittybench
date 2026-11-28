@@ -1,0 +1,34 @@
+{
+  "repository": "https://github.com/bartei/drdro-firmware-f4",
+  "revision": "e220bb11af54d2cc661254cbc5445acae92d03ba",
+  "files": {
+    "firmware/BlinkCode.h": {
+      "original_path": "shared/BlinkCode.h",
+      "sha256": "6ac4a875bff5b3ce5cd0998977487169c8700c3a83227def3a500e2d3c176527"
+    },
+    "firmware/Protocol.h": {
+      "original_path": "app/include/Protocol.h",
+      "sha256": "2eb7206ce0e5f0ac0d59892ab0c5f73e3f4ad0fddfa150c9affdf4b7d0c04bcb"
+    },
+    "firmware/Ramps.c": {
+      "original_path": "app/src/Ramps.c",
+      "sha256": "c0b01311ec9d41b36b625af86947c4da5e36010d66d2cd7701388c77473c3453"
+    },
+    "firmware/Ramps.h": {
+      "original_path": "app/include/Ramps.h",
+      "sha256": "a9452bfdd8e08dcb13485d29fca7f4a259b5f1bb0963351ef8c2c934b0f31a36"
+    },
+    "firmware/RampsRatioBanks.h": {
+      "original_path": "app/include/RampsRatioBanks.h",
+      "sha256": "c84b4f713ebb66e7bdeecb84f2c1340c220f1aa089aab43b1448df5bbf026ee1"
+    },
+    "firmware/Scales.h": {
+      "original_path": "app/include/Scales.h",
+      "sha256": "04170af19957e272d32853881ebf33ca448e8d8fa704ed9ac5e7dd8e5dfe2d88"
+    },
+    "mocks/cmsis_os2.h": {
+      "original_path": "app/test/mocks/cmsis_os2.h",
+      "sha256": "1258b80fcd083f91497436a4403458108da04c310ac3fef2e34821d05509760b"
+    }
+  }
+}
