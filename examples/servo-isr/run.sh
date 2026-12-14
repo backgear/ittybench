@@ -14,11 +14,16 @@ export QB_WS=${QB_WS:-$DEFAULT_WS}
 SOURCES=("$HERE/$VARIANT/main.c")
 if [[ $VARIANT == after ]]; then SOURCES+=("$HERE/after/src/"*.c); fi
 qb_link "$BUILD/benchmark.elf" -I"$HERE/common" "${SOURCES[@]}"
-QB_PC_TRACE="$BUILD/benchmark.pcs" "$QB/run_fast.sh" "$BUILD/benchmark.elf" "$BUILD/benchmark"
-python3 "$QB/count.py" "$BUILD/benchmark.elf" - "$BUILD/benchmark.out" \
-    --cpu "$QB_CPU" --ws "$QB_WS" --pc-trace "$BUILD/benchmark.pcs" \
-    --flamegraph "$BUILD/flamegraph.html" > "$BUILD/replayed.json"
-cmp "$BUILD/benchmark.json" "$BUILD/replayed.json"
+if [[ ${QB_DEVICE_CHECK:-0} == 1 ]]; then
+    # Board validation needs counters, not a full instruction-level flamegraph.
+    "$QB/run_fast.sh" "$BUILD/benchmark.elf" "$BUILD/benchmark"
+else
+    QB_PC_TRACE="$BUILD/benchmark.pcs" "$QB/run_fast.sh" "$BUILD/benchmark.elf" "$BUILD/benchmark"
+    python3 "$QB/count.py" "$BUILD/benchmark.elf" - "$BUILD/benchmark.out" \
+        --cpu "$QB_CPU" --ws "$QB_WS" --pc-trace "$BUILD/benchmark.pcs" \
+        --flamegraph "$BUILD/flamegraph.html" > "$BUILD/replayed.json"
+    cmp "$BUILD/benchmark.json" "$BUILD/replayed.json"
+fi
 python3 "$QB/report.py" "$BUILD/benchmark.json" --mhz 32 \
     --title "random-short-retarget: $VARIANT" --elf "$BUILD/benchmark.elf" \
     --compiler "$("$QB_CC" --version | head -1) $QB_CFLAGS" --output "$BUILD/report.md"
@@ -45,4 +50,4 @@ manifest = dict(variant=variant, samples=256, digest=int(digests[0]),
                 sources={str(p.relative_to(root)): sha(p) for p in sorted(inputs)})
 (build/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
 PY
-printf 'Wrote %s/flamegraph.html and report.md\n' "$BUILD"
+printf 'Wrote %s/benchmark.json and report.md\n' "$BUILD"

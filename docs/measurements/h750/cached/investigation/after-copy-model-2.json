@@ -1,0 +1,33 @@
+{
+  "sample": 1,
+  "functions": [
+    "copy2_before=Plan+0x16e",
+    "copy2_after=Plan+0x172"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "copy2_before",
+      "cycles": 9255,
+      "cycles_lo": 6611,
+      "cycles_hi": 12625
+    },
+    {
+      "name": "copy2_after",
+      "cycles": 9989,
+      "cycles_lo": 7302,
+      "cycles_hi": 13657
+    },
+    {
+      "name": "mark_end",
+      "cycles": 10041,
+      "cycles_lo": 7348,
+      "cycles_hi": 13716
+    }
+  ]
+}

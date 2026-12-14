@@ -1,0 +1,88 @@
+{
+  "sample": 1,
+  "functions": [
+    "Plan",
+    "memcpy",
+    "Append"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "Plan",
+      "cycles": 18,
+      "cycles_lo": 15,
+      "cycles_hi": 21
+    },
+    {
+      "name": "memcpy",
+      "cycles": 52,
+      "cycles_lo": 48,
+      "cycles_hi": 57
+    },
+    {
+      "name": "Append",
+      "cycles": 5657,
+      "cycles_lo": 4922,
+      "cycles_hi": 7082
+    },
+    {
+      "name": "Append",
+      "cycles": 27979,
+      "cycles_lo": 21110,
+      "cycles_hi": 37072
+    },
+    {
+      "name": "Append",
+      "cycles": 28364,
+      "cycles_lo": 21358,
+      "cycles_hi": 37614
+    },
+    {
+      "name": "Append",
+      "cycles": 28445,
+      "cycles_lo": 21419,
+      "cycles_hi": 37717
+    },
+    {
+      "name": "Append",
+      "cycles": 29145,
+      "cycles_lo": 21909,
+      "cycles_hi": 38675
+    },
+    {
+      "name": "Append",
+      "cycles": 29419,
+      "cycles_lo": 22112,
+      "cycles_hi": 39039
+    },
+    {
+      "name": "Append",
+      "cycles": 30099,
+      "cycles_lo": 22579,
+      "cycles_hi": 39976
+    },
+    {
+      "name": "Append",
+      "cycles": 30180,
+      "cycles_lo": 22640,
+      "cycles_hi": 40079
+    },
+    {
+      "name": "memcpy",
+      "cycles": 30597,
+      "cycles_lo": 22926,
+      "cycles_hi": 40651
+    },
+    {
+      "name": "mark_end",
+      "cycles": 36102,
+      "cycles_lo": 27744,
+      "cycles_hi": 47524
+    }
+  ]
+}

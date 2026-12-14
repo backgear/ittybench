@@ -1,0 +1,131 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append",
+    "Append+0x24c",
+    "Append+0x8a",
+    "Append+0x1ea"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append",
+      "cycles": 2322
+    },
+    {
+      "name": "Append+0x8a",
+      "cycles": 3122
+    },
+    {
+      "name": "Append+0x1ea",
+      "cycles": 5357
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 5976
+    },
+    {
+      "name": "Append",
+      "cycles": 49910
+    },
+    {
+      "name": "Append+0x8a",
+      "cycles": 50710
+    },
+    {
+      "name": "Append+0x1ea",
+      "cycles": 52707
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53326
+    },
+    {
+      "name": "Append",
+      "cycles": 53444
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53531
+    },
+    {
+      "name": "Append",
+      "cycles": 53565
+    },
+    {
+      "name": "Append+0x8a",
+      "cycles": 54365
+    },
+    {
+      "name": "Append+0x1ea",
+      "cycles": 56572
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 57191
+    },
+    {
+      "name": "Append",
+      "cycles": 57240
+    },
+    {
+      "name": "Append+0x8a",
+      "cycles": 58040
+    },
+    {
+      "name": "Append+0x1ea",
+      "cycles": 59239
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 59858
+    },
+    {
+      "name": "Append",
+      "cycles": 62846
+    },
+    {
+      "name": "Append+0x8a",
+      "cycles": 63646
+    },
+    {
+      "name": "Append+0x1ea",
+      "cycles": 65801
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66420
+    },
+    {
+      "name": "Append",
+      "cycles": 66538
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66625
+    },
+    {
+      "name": "Append",
+      "cycles": 66659
+    },
+    {
+      "name": "Append+0x8a",
+      "cycles": 67459
+    },
+    {
+      "name": "Append+0x1ea",
+      "cycles": 75960
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 76579
+    },
+    {
+      "name": "mark_end",
+      "cycles": 77458
+    }
+  ]
+}

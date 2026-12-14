@@ -1,0 +1,50 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append+0x8a",
+    "Append+0x1ea"
+  ],
+  "scope": "Append",
+  "calls": [
+    1,
+    7
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append#1",
+      "cycles": 49931
+    },
+    {
+      "name": "Append+0x8a#1",
+      "cycles": 50653
+    },
+    {
+      "name": "Append+0x1ea#1",
+      "cycles": 52661
+    },
+    {
+      "name": "Append+0x24c#1",
+      "cycles": 53219
+    },
+    {
+      "name": "Append#7",
+      "cycles": 66104
+    },
+    {
+      "name": "Append+0x8a#7",
+      "cycles": 66826
+    },
+    {
+      "name": "Append+0x1ea#7",
+      "cycles": 75267
+    },
+    {
+      "name": "Append+0x24c#7",
+      "cycles": 75825
+    }
+  ]
+}

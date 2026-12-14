@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-28T21:58:06.397360+00:00",
+  "finished_utc": "2026-11-28T21:58:39.982715+00:00",
+  "models_reused": true,
+  "hardware": "F446 / Cortex-M4F, ST-LINK/GDB",
+  "command": [
+    "/usr/bin/python3",
+    "/home/claude/ittybench-device/harness/device/validate.py",
+    "--board",
+    "f446",
+    "--reuse-models"
+  ]
+}

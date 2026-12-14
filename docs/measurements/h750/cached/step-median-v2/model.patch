@@ -1,0 +1,193 @@
+diff --git a/harness/count.py b/harness/count.py
+index 6ec1854..36cc8a2 100644
+--- a/harness/count.py
++++ b/harness/count.py
+@@ -71,7 +71,7 @@ MODERN = F411 or M7
+ WS = args.ws if args.ws is not None else (3 if MODERN else 2)
+ from f411 import FetchModel, fp_cost, literal_address, NO_LITERAL
+ if M7:
+-    from m7 import FetchModel, fp_cost
++    from m7 import FetchModel, fp_cost, cost as m7_cost
+ fetch_model = FetchModel(WS) if MODERN else None
+ 
+ nm = subprocess.run(["arm-none-eabi-nm", "-n", elf], capture_output=True, text=True, check=True).stdout
+@@ -121,6 +121,8 @@ P_EST = 3 if M7 else 2
+ @lru_cache(maxsize=None)
+ def cost(mn, ops, taken, prev_ls, in_it):
+     """(lo, est, hi) cycles for one executed instruction."""
++    if M7:
++        return m7_cost(mn, ops, taken, prev_ls, in_it)
+     b = base(mn)
+     if in_it and len(b) > 2 and b[-2:] in CONDS:  # popgt -> pop, bleq -> bl
+         b = b[:-2]
+@@ -331,7 +333,7 @@ for parts in names:
+                  "profile": dict(sorted(((k, v) for k, v in p.items() if v),
+                                         key=lambda item: (-item[1], item[0]))[:12])}
+     if MODERN:
+-        res[name]['cycles']['model'] = 'stm32h723-estimate-v1' if M7 else 'stm32f411-estimate-v1'
++        res[name]['cycles']['model'] = 'stm32h7-step-median-v2' if M7 else 'stm32f411-estimate-v1'
+         for i, label in enumerate(('icache_hits', 'icache_misses', 'dcache_hits',
+                                    'dcache_misses', 'sram_fetch_cycles')):
+             res[name]['cycles']['mean_' + label] = sum(x[6][i] for x in r) / len(r)
+diff --git a/harness/m7.py b/harness/m7.py
+index c9c4957..f67034f 100644
+--- a/harness/m7.py
++++ b/harness/m7.py
+@@ -1,19 +1,147 @@
+-"""Uncalibrated H723/M7 cached-code estimate; see TIMING.md."""
+-from f411 import NO_LITERAL, fp_cost as m4_fp_cost
++"""H750/H723 Cortex-M7 cached-code estimate; see TIMING.md.
++
++Base costs are medians of single-stepped CYCCNT deltas on an H750 after
++subtracting the 11-cycle breakpoint overhead
++(build/cyccnt-step-h750-histograms). Splits the replay already knows --
++taken vs. fall-through, previous load/store, register count, PC in a list --
++keep separate medians. Bimodal groups otherwise collapse to their median.
++Measured FP is double precision only; single-precision values below are
++extrapolated, not measured.
++"""
++import math
++import re
++
++from f411 import NO_LITERAL
++
++CONDS = 'eq ne cs hs cc lo mi pl vs vc hi ls ge lt gt le al'.split()
++
++
++def _base(mn):
++    return mn.split('.')[0]
++
++
++def _f64(mn, ops):
++    return '.f64' in mn or bool(re.search(r'\bd\d+', ops))
++
++
++def _gpr_list(ops):
++    m = re.search(r'\{([^}]*)\}', ops)
++    n, pc = 0, False
++    for part in (m.group(1).split(',') if m else ()):
++        part = part.strip()
++        if '-' in part:
++            a, b = (int(x.strip()[1:]) for x in part.split('-'))
++            n += b - a + 1
++        else:
++            n += 1
++            pc |= part == 'pc'
++    return n, pc
++
++
++def _fp_words(ops):
++    m = re.search(r'\{([sd])(\d+)(?:-\1(\d+))?\}', ops.replace(' ', ''))
++    if not m:
++        raise ValueError('unrecognized FP register list: ' + ops)
++    n = int(m[3] or m[2]) - int(m[2]) + 1
++    return n * (2 if m[1] == 'd' else 1)
++
++
++# Median (lo, est, hi) per FP operation: (f64 measured, f32 extrapolated).
++# f32 multiplies and divides take about half the f64 time; simple ops match.
++FP = [
++    (('vdiv', 'vsqrt'),                        (30, 31, 32), (14, 16, 20)),
++    (('vfma', 'vfms', 'vfnma', 'vfnms',
++      'vmla', 'vmls', 'vnmla', 'vnmls'),       (6, 10, 14),  (3, 5, 7)),
++    (('vnmul',),                               (6, 8, 9),    (3, 4, 5)),
++    (('vmul',),                                (4, 6, 8),    (2, 3, 4)),
++    (('vcmpe',),                               (3, 6, 8),    (3, 6, 8)),
++    (('vcmp',),                                (3, 7, 8),    (3, 7, 8)),
++    (('vadd', 'vsub'),                         (1, 2, 5),    (1, 2, 5)),
++    (('vabs', 'vneg'),                         (1, 3, 3),    (1, 3, 3)),
++    (('vsel', 'vmaxnm', 'vminnm'),             (1, 2, 3),    (1, 2, 3)),
++    (('vmov',),                                (1, 2, 4),    (1, 2, 4)),
++    (('vcvt',),                                (1, 1, 3),    (1, 1, 3)),
++    (('vmrs', 'vmsr'),                         (1, 1, 2),    (1, 1, 2)),
++    (('vldr',),                                (1, 2, 4),    (1, 2, 4)),
++    (('vstr',),                                (1, 1, 2),    (1, 1, 2)),
++]
+ 
+ 
+ def fp_cost(mn, ops):
+-    b = mn.split('.')[0]
+-    if b.startswith(('vdiv', 'vsqrt')):
+-        return 14, 16, 20
+-    old = m4_fp_cost(mn, ops)
+-    if old is not None:
+-        if b.startswith(('vpush', 'vpop', 'vldm', 'vstm', 'vldr', 'vstr')):
+-            return old
+-        return 1, 3, 5
++    """(lo, est, hi) for an FP instruction, or None for integer instructions."""
++    b = _base(mn)
++    if b.startswith(('vpush', 'vstm')):
++        # 2 D regs: 2, 3: 4, 6: 8.5, 8: 13
++        words = _fp_words(ops)
++        return math.ceil(words / 2), math.ceil(3 * words / 4), words + 1
++    if b.startswith(('vpop', 'vldm')):
++        # 2 D regs: 3, 3: 3, 6: 6, 8: 9
++        words = _fp_words(ops)
++        return math.ceil(words / 2), math.ceil(words / 2), words + 1
++    for prefixes, f64, f32 in FP:
++        if b.startswith(prefixes):
++            return f64 if _f64(mn, ops) else f32
+     return None
+ 
+ 
++INDIRECT = (4, 4, 5)     # bx: 4
++RETURN_PENALTY = 6       # pop/ldm {..., pc}: median ceil(n/2) + 6
++MUL = ('mul', 'mla', 'mls', 'umull', 'smull', 'umlal', 'smlal')
++
++
++def cost(mn, ops, taken, prev_ls, in_it):
++    """(lo, est, hi) core cycles for one executed instruction, before memory stalls."""
++    b = _base(mn)
++    if in_it and len(b) > 2 and b[-2:] in CONDS:   # popgt -> pop, bleq -> bl
++        b = b[:-2]
++    band = _cost(b, mn, ops, taken, prev_ls)
++    if in_it:                                       # a failed predicate costs about 1
++        band = (min(band[0], 1),) + band[1:]
++    return band
++
++
++def _cost(b, mn, ops, taken, prev_ls):
++    fp = fp_cost(mn, ops)
++    if fp is not None:
++        return fp
++    writes_pc = ops.split(',')[0].strip() == 'pc'
++    if b in ('bx', 'blx') and not ops.lstrip().startswith(tuple('0123456789')):
++        return INDIRECT
++    if b in ('b', 'bl', 'blx', 'cbz', 'cbnz') or (b[:1] == 'b' and b[1:] in CONDS):
++        if not taken:
++            return 1, 1, 1
++        return (1, 3, 5) if b.startswith('bl') else (1, 1, 5)   # bl: 3; b, bne, cbz: 1
++    if b in ('tbb', 'tbh'):
++        return 4, 5, 6
++    if b.startswith('it'):
++        return 0, 1, 1
++    if b in ('udiv', 'sdiv'):
++        return 9, 12, 13
++    if b == 'muls':
++        return 1, 1, 2
++    if b in MUL or re.fullmatch(r'sm(ul|la)[a-z]*', b):
++        return 1, 2, 3                              # mla, mls, umull: 2; mul: 3
++    if b in ('push', 'pop') or b.startswith(('ldm', 'stm')):
++        n, pc = _gpr_list(ops)
++        half = math.ceil(n / 2)                     # two registers per beat
++        if pc:
++            return half, half + RETURN_PENALTY, half + RETURN_PENALTY + 1
++        return half, half, max(half, n)
++    if b in ('ldrd', 'strd'):
++        return 1, 1, 2
++    if b.startswith('ldr'):
++        if writes_pc:
++            return 4, 5, 6
++        return (2, 2, 2) if prev_ls else (1, 1, 2)  # 2 after a load/store, else 1
++    if b.startswith('str'):
++        return 1, 1, 2
++    if writes_pc and not b.startswith(('cmp', 'cmn', 'tst', 'teq')):
++        return INDIRECT
++    if b in ('movw', 'movt', 'clz'):
++        return 1, 2, 2
++    return 1, 1, 2
++
++
+ class Cache:
+     """32 KiB, 4-way, 32-byte lines; LRU is an approximation to replacement."""
+     def __init__(self):

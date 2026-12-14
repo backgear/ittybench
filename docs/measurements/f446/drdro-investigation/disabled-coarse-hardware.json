@@ -1,0 +1,89 @@
+{
+  "sample": 0,
+  "board": "f446",
+  "group": "disabled",
+  "group_sample": 0,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134218572,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134218576,
+      "kind": "hbreak"
+    },
+    {
+      "name": "entry",
+      "pc": 536870916,
+      "kind": "break"
+    },
+    {
+      "name": "encoders",
+      "pc": 536870972,
+      "kind": "break"
+    },
+    {
+      "name": "motion",
+      "pc": 536871082,
+      "kind": "break"
+    },
+    {
+      "name": "return",
+      "pc": 536871802,
+      "kind": "break"
+    }
+  ],
+  "functions": [
+    "entry=SynchroRefreshTimerIsr",
+    "encoders=SynchroRefreshTimerIsr+0x38",
+    "motion=SynchroRefreshTimerIsr+0xa6",
+    "return=SynchroRefreshTimerIsr+0x376"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "entry",
+      "cycles": 36
+    },
+    {
+      "name": "encoders",
+      "cycles": 86
+    },
+    {
+      "name": "encoders",
+      "cycles": 155
+    },
+    {
+      "name": "encoders",
+      "cycles": 224
+    },
+    {
+      "name": "encoders",
+      "cycles": 293
+    },
+    {
+      "name": "motion",
+      "cycles": 359
+    },
+    {
+      "name": "return",
+      "cycles": 405
+    },
+    {
+      "name": "mark_end",
+      "cycles": 423
+    }
+  ]
+}

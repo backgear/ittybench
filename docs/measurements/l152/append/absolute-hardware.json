@@ -1,0 +1,396 @@
+{
+  "sample": 0,
+  "functions": [
+    "call=0x0800098e",
+    "target=0x08000900"
+  ],
+  "scope": "Append",
+  "scope_end": "Append+0x24c",
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append#1",
+      "cycles": 49959
+    },
+    {
+      "name": "call#1",
+      "cycles": 49991
+    },
+    {
+      "name": "target#1",
+      "cycles": 49992
+    },
+    {
+      "name": "call#1",
+      "cycles": 50094
+    },
+    {
+      "name": "target#1",
+      "cycles": 50095
+    },
+    {
+      "name": "call#1",
+      "cycles": 50261
+    },
+    {
+      "name": "target#1",
+      "cycles": 50262
+    },
+    {
+      "name": "call#1",
+      "cycles": 50366
+    },
+    {
+      "name": "target#1",
+      "cycles": 50367
+    },
+    {
+      "name": "call#1",
+      "cycles": 50471
+    },
+    {
+      "name": "target#1",
+      "cycles": 50472
+    },
+    {
+      "name": "call#1",
+      "cycles": 50548
+    },
+    {
+      "name": "target#1",
+      "cycles": 50549
+    },
+    {
+      "name": "call#1",
+      "cycles": 50619
+    },
+    {
+      "name": "target#1",
+      "cycles": 50620
+    },
+    {
+      "name": "call#1",
+      "cycles": 52416
+    },
+    {
+      "name": "target#1",
+      "cycles": 52417
+    },
+    {
+      "name": "call#1",
+      "cycles": 52483
+    },
+    {
+      "name": "target#1",
+      "cycles": 52484
+    },
+    {
+      "name": "call#1",
+      "cycles": 52560
+    },
+    {
+      "name": "target#1",
+      "cycles": 52561
+    },
+    {
+      "name": "call#1",
+      "cycles": 52639
+    },
+    {
+      "name": "target#1",
+      "cycles": 52640
+    },
+    {
+      "name": "call#1",
+      "cycles": 52835
+    },
+    {
+      "name": "target#1",
+      "cycles": 52836
+    },
+    {
+      "name": "call#1",
+      "cycles": 52940
+    },
+    {
+      "name": "target#1",
+      "cycles": 52941
+    },
+    {
+      "name": "call#1",
+      "cycles": 53045
+    },
+    {
+      "name": "target#1",
+      "cycles": 53046
+    },
+    {
+      "name": "call#1",
+      "cycles": 53122
+    },
+    {
+      "name": "target#1",
+      "cycles": 53123
+    },
+    {
+      "name": "call#1",
+      "cycles": 53193
+    },
+    {
+      "name": "target#1",
+      "cycles": 53194
+    },
+    {
+      "name": "Append+0x24c#1",
+      "cycles": 53261
+    },
+    {
+      "name": "Append#7",
+      "cycles": 66188
+    },
+    {
+      "name": "call#7",
+      "cycles": 66220
+    },
+    {
+      "name": "target#7",
+      "cycles": 66221
+    },
+    {
+      "name": "call#7",
+      "cycles": 66323
+    },
+    {
+      "name": "target#7",
+      "cycles": 66324
+    },
+    {
+      "name": "call#7",
+      "cycles": 66490
+    },
+    {
+      "name": "target#7",
+      "cycles": 66491
+    },
+    {
+      "name": "call#7",
+      "cycles": 66595
+    },
+    {
+      "name": "target#7",
+      "cycles": 66596
+    },
+    {
+      "name": "call#7",
+      "cycles": 66700
+    },
+    {
+      "name": "target#7",
+      "cycles": 66701
+    },
+    {
+      "name": "call#7",
+      "cycles": 66777
+    },
+    {
+      "name": "target#7",
+      "cycles": 66778
+    },
+    {
+      "name": "call#7",
+      "cycles": 66848
+    },
+    {
+      "name": "target#7",
+      "cycles": 66849
+    },
+    {
+      "name": "call#7",
+      "cycles": 68898
+    },
+    {
+      "name": "target#7",
+      "cycles": 68899
+    },
+    {
+      "name": "call#7",
+      "cycles": 68970
+    },
+    {
+      "name": "target#7",
+      "cycles": 68971
+    },
+    {
+      "name": "call#7",
+      "cycles": 69046
+    },
+    {
+      "name": "target#7",
+      "cycles": 69047
+    },
+    {
+      "name": "call#7",
+      "cycles": 69122
+    },
+    {
+      "name": "target#7",
+      "cycles": 69123
+    },
+    {
+      "name": "call#7",
+      "cycles": 69189
+    },
+    {
+      "name": "target#7",
+      "cycles": 69190
+    },
+    {
+      "name": "call#7",
+      "cycles": 69262
+    },
+    {
+      "name": "target#7",
+      "cycles": 69263
+    },
+    {
+      "name": "call#7",
+      "cycles": 69702
+    },
+    {
+      "name": "target#7",
+      "cycles": 69703
+    },
+    {
+      "name": "call#7",
+      "cycles": 69787
+    },
+    {
+      "name": "target#7",
+      "cycles": 69788
+    },
+    {
+      "name": "call#7",
+      "cycles": 71712
+    },
+    {
+      "name": "target#7",
+      "cycles": 71713
+    },
+    {
+      "name": "call#7",
+      "cycles": 71780
+    },
+    {
+      "name": "target#7",
+      "cycles": 71781
+    },
+    {
+      "name": "call#7",
+      "cycles": 72695
+    },
+    {
+      "name": "target#7",
+      "cycles": 72696
+    },
+    {
+      "name": "call#7",
+      "cycles": 72763
+    },
+    {
+      "name": "target#7",
+      "cycles": 72764
+    },
+    {
+      "name": "call#7",
+      "cycles": 74921
+    },
+    {
+      "name": "target#7",
+      "cycles": 74922
+    },
+    {
+      "name": "call#7",
+      "cycles": 75026
+    },
+    {
+      "name": "target#7",
+      "cycles": 75027
+    },
+    {
+      "name": "call#7",
+      "cycles": 75131
+    },
+    {
+      "name": "target#7",
+      "cycles": 75132
+    },
+    {
+      "name": "call#7",
+      "cycles": 75208
+    },
+    {
+      "name": "target#7",
+      "cycles": 75209
+    },
+    {
+      "name": "call#7",
+      "cycles": 75279
+    },
+    {
+      "name": "target#7",
+      "cycles": 75280
+    },
+    {
+      "name": "call#7",
+      "cycles": 75503
+    },
+    {
+      "name": "target#7",
+      "cycles": 75504
+    },
+    {
+      "name": "call#7",
+      "cycles": 75608
+    },
+    {
+      "name": "target#7",
+      "cycles": 75609
+    },
+    {
+      "name": "call#7",
+      "cycles": 75713
+    },
+    {
+      "name": "target#7",
+      "cycles": 75714
+    },
+    {
+      "name": "call#7",
+      "cycles": 75790
+    },
+    {
+      "name": "target#7",
+      "cycles": 75791
+    },
+    {
+      "name": "call#7",
+      "cycles": 75861
+    },
+    {
+      "name": "target#7",
+      "cycles": 75862
+    },
+    {
+      "name": "Append+0x24c#7",
+      "cycles": 75929
+    }
+  ]
+}

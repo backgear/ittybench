@@ -1,0 +1,115 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append+0x92",
+    "Append+0x96",
+    "Append+0xfe",
+    "Append+0x102"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append+0x92",
+      "cycles": 3117
+    },
+    {
+      "name": "Append+0x96",
+      "cycles": 3206
+    },
+    {
+      "name": "Append+0xfe",
+      "cycles": 3853
+    },
+    {
+      "name": "Append+0x102",
+      "cycles": 4513
+    },
+    {
+      "name": "Append+0x92",
+      "cycles": 50658
+    },
+    {
+      "name": "Append+0x96",
+      "cycles": 50699
+    },
+    {
+      "name": "Append+0xfe",
+      "cycles": 51239
+    },
+    {
+      "name": "Append+0x102",
+      "cycles": 51892
+    },
+    {
+      "name": "Append+0x92",
+      "cycles": 54176
+    },
+    {
+      "name": "Append+0x96",
+      "cycles": 54263
+    },
+    {
+      "name": "Append+0xfe",
+      "cycles": 54905
+    },
+    {
+      "name": "Append+0x102",
+      "cycles": 55558
+    },
+    {
+      "name": "Append+0x92",
+      "cycles": 57714
+    },
+    {
+      "name": "Append+0x96",
+      "cycles": 57755
+    },
+    {
+      "name": "Append+0xfe",
+      "cycles": 58161
+    },
+    {
+      "name": "Append+0x102",
+      "cycles": 58225
+    },
+    {
+      "name": "Append+0x92",
+      "cycles": 63186
+    },
+    {
+      "name": "Append+0x96",
+      "cycles": 63227
+    },
+    {
+      "name": "Append+0xfe",
+      "cycles": 63765
+    },
+    {
+      "name": "Append+0x102",
+      "cycles": 64426
+    },
+    {
+      "name": "Append+0x92",
+      "cycles": 66842
+    },
+    {
+      "name": "Append+0x96",
+      "cycles": 66931
+    },
+    {
+      "name": "Append+0xfe",
+      "cycles": 67590
+    },
+    {
+      "name": "Append+0x102",
+      "cycles": 68251
+    },
+    {
+      "name": "mark_end",
+      "cycles": 76843
+    }
+  ]
+}

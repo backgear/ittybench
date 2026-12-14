@@ -1,0 +1,49 @@
+{
+  "sample": 1,
+  "board": "h750",
+  "group": null,
+  "group_sample": 1,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134219304,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134219308,
+      "kind": "hbreak"
+    },
+    {
+      "name": "copy2_before",
+      "pc": 134222318,
+      "kind": "hbreak"
+    }
+  ],
+  "functions": [
+    "copy2_before=Plan+0x16e"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "image_verified": false,
+  "first_hit": true,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "copy2_before",
+      "cycles": 8441
+    },
+    {
+      "name": "mark_end",
+      "cycles": 8814
+    }
+  ]
+}

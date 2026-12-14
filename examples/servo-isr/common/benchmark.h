@@ -2,8 +2,9 @@
 #include "MotionBenchCases.h"
 #include <string.h>
 void semi_puts(const char *);
-__attribute__((noinline)) void mark_begin(void) { __asm__ volatile("" ::: "memory"); }
-__attribute__((noinline)) void mark_end(void) { __asm__ volatile("" ::: "memory"); }
+#include "../../../harness/device/markers.h"
+__attribute__((noinline)) void mark_begin(void) { ITTY_BEGIN(); }
+__attribute__((noinline)) void mark_end(void) { ITTY_END(); }
 static Motion motion;
 static void PutUnsigned(uint32_t value) {
     char text[11];

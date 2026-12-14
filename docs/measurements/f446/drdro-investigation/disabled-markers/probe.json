@@ -1,0 +1,10 @@
+{
+  "board": "f446",
+  "group": "disabled",
+  "group_sample": 0,
+  "absolute_sample": 0,
+  "hardware_elf_sha256": "864c05fb5ff44ab78b4f0e9a98a1169304da495d3db953b4405b7eee438146e0",
+  "model_elf_sha256": "0c4836b93264f27855bfb64031d91162b6a953f1188b47bf6f8b502d0ffa8637",
+  "hardware_points": [],
+  "model_points": []
+}

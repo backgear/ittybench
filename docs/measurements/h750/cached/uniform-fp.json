@@ -1,0 +1,173 @@
+{
+  "method": "Non-FP instructions cost 1; all v-prefixed FP instructions cost 2 or 3, including FP memory, move, convert and status operations. No additional costs.",
+  "rows": [
+    {
+      "fixture": "before",
+      "group": "random-short-retarget-before",
+      "samples": 256,
+      "hardware_mean": 29773.3359375,
+      "instruction_mean": 11966.4453125,
+      "fp_instruction_mean": 4146.40234375,
+      "estimates": {
+        "2": {
+          "mean": 16112.84765625,
+          "error_percent": -45.881618069019915,
+          "overestimated_samples": 0,
+          "per_input_error_min": -46.410498616827475,
+          "per_input_error_max": -45.460650013430026
+        },
+        "3": {
+          "mean": 20259.25,
+          "error_percent": -31.95505521273098,
+          "overestimated_samples": 0,
+          "per_input_error_min": -32.70022265704068,
+          "per_input_error_max": -31.380056600632596
+        }
+      }
+    },
+    {
+      "fixture": "after",
+      "group": "random-short-retarget-after",
+      "samples": 256,
+      "hardware_mean": 8038.5234375,
+      "instruction_mean": 3802.77734375,
+      "fp_instruction_mean": 1283.79296875,
+      "estimates": {
+        "2": {
+          "mean": 5086.5703125,
+          "error_percent": -36.7225790650685,
+          "overestimated_samples": 0,
+          "per_input_error_min": -40.556681241335184,
+          "per_input_error_max": -35.25106133801786
+        },
+        "3": {
+          "mean": 6370.36328125,
+          "error_percent": -20.752071810451817,
+          "overestimated_samples": 0,
+          "per_input_error_min": -27.034232697024635,
+          "per_input_error_max": -18.17917393833624
+        }
+      }
+    },
+    {
+      "fixture": "drdro",
+      "group": "disabled",
+      "samples": 64,
+      "hardware_mean": 208.796875,
+      "instruction_mean": 168,
+      "fp_instruction_mean": 0,
+      "estimates": {
+        "2": {
+          "mean": 168,
+          "error_percent": -19.539025667888946,
+          "overestimated_samples": 0,
+          "per_input_error_min": -47.16981132075472,
+          "per_input_error_max": -18.840579710144926
+        },
+        "3": {
+          "mean": 168,
+          "error_percent": -19.539025667888946,
+          "overestimated_samples": 0,
+          "per_input_error_min": -47.16981132075472,
+          "per_input_error_max": -18.840579710144926
+        }
+      }
+    },
+    {
+      "fixture": "drdro",
+      "group": "fractional-sync",
+      "samples": 64,
+      "hardware_mean": 265.84375,
+      "instruction_mean": 202.28125,
+      "fp_instruction_mean": 14,
+      "estimates": {
+        "2": {
+          "mean": 216.28125,
+          "error_percent": -18.64347008346068,
+          "overestimated_samples": 0,
+          "per_input_error_min": -30.392156862745097,
+          "per_input_error_max": -17.76061776061776
+        },
+        "3": {
+          "mean": 230.28125,
+          "error_percent": -13.377218761020336,
+          "overestimated_samples": 0,
+          "per_input_error_min": -25.81699346405229,
+          "per_input_error_max": -12.355212355212355
+        }
+      }
+    },
+    {
+      "fixture": "drdro",
+      "group": "index-accelerate-cap",
+      "samples": 64,
+      "hardware_mean": 334.015625,
+      "instruction_mean": 228.90625,
+      "fp_instruction_mean": 35.125,
+      "estimates": {
+        "2": {
+          "mean": 264.03125,
+          "error_percent": -20.952425504046406,
+          "overestimated_samples": 0,
+          "per_input_error_min": -23.20916905444126,
+          "per_input_error_max": -20.71005917159763
+        },
+        "3": {
+          "mean": 299.15625,
+          "error_percent": -10.436450390606726,
+          "overestimated_samples": 0,
+          "per_input_error_min": -12.951807228915662,
+          "per_input_error_max": -9.763313609467456
+        }
+      }
+    },
+    {
+      "fixture": "drdro",
+      "group": "negative-jog",
+      "samples": 64,
+      "hardware_mean": 311.671875,
+      "instruction_mean": 223.015625,
+      "fp_instruction_mean": 31.75,
+      "estimates": {
+        "2": {
+          "mean": 254.765625,
+          "error_percent": -18.258384719506694,
+          "overestimated_samples": 0,
+          "per_input_error_min": -27.04225352112676,
+          "per_input_error_max": -17.77777777777778
+        },
+        "3": {
+          "mean": 286.515625,
+          "error_percent": -8.071389181330526,
+          "overestimated_samples": 0,
+          "per_input_error_min": -17.464788732394368,
+          "per_input_error_max": -6.984126984126984
+        }
+      }
+    },
+    {
+      "fixture": "drdro",
+      "group": "jog-stop",
+      "samples": 64,
+      "hardware_mean": 303.375,
+      "instruction_mean": 218.890625,
+      "fp_instruction_mean": 29,
+      "estimates": {
+        "2": {
+          "mean": 247.890625,
+          "error_percent": -18.289039967037496,
+          "overestimated_samples": 0,
+          "per_input_error_min": -23.49397590361446,
+          "per_input_error_max": -17.79935275080906
+        },
+        "3": {
+          "mean": 276.890625,
+          "error_percent": -8.72991347342398,
+          "overestimated_samples": 0,
+          "per_input_error_min": -13.855421686746988,
+          "per_input_error_max": -7.44336569579288
+        }
+      }
+    }
+  ]
+}

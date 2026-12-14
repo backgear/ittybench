@@ -1,0 +1,36 @@
+{
+  "model": "stm32h7-step-median-v2",
+  "source_checkout": "/home/claude/ittybench-cyccnt",
+  "source_commit": "8fe37293eacbe428bb30f5908fcd50c40a5f87e6",
+  "source_state": "WIP; model.patch records count.py and m7.py changes against source_commit",
+  "cpu": "m7",
+  "ws": 3,
+  "hardware_rerun": false,
+  "model_sources": {
+    "count.py": "faf9e573723444d3c256d790beedc547dd6d2db38a27f742a22def23237e739b",
+    "m7.py": "cc7488b8cb40d328c38a3f8c064b7e84087fb9c95b830c68eb6fe9d7b0034c7d",
+    "f411.py": "875101a9ae2df35763db34d9e2689c5296057642551d8463a5cde1167de8a35d",
+    "flamegraph.py": "40ed1b743c2677ad1883caf2d4675c110a3316c21ea388e86cb879d682460256",
+    "qemu_trace.py": "0ffd62f0feb27a68dc3c81668df52c0cbc3f4f5fc2fb3ddd275a842e867d96c3"
+  },
+  "inputs": {
+    "before": {
+      "build/device-model/h750/before/benchmark.elf": "fb79c6f423a12b42a12e96400b898ee1ba8db4a42cecf4e05c48ddb630be097a",
+      "build/device-model/h750/before/benchmark.pcs": "a8160dfaa8e9224b8ab1ffdf3ad37f60b9a763e7e514f699fc1e488f822a8518",
+      "build/device-model/h750/before/benchmark.out": "eaa4512e1587316cf1574bc7404b352fd9201976af96384e3e71f3613705806c",
+      "docs/measurements/h750/cached/before.json": "920763ba66469a40a820dcaab5f38ddf4003b135fced688b902106b35371a72e"
+    },
+    "after": {
+      "build/device-model/h750/after/benchmark.elf": "810f18bc19217edc044a6a8022187356b444ac29929522e97cd56a9a9a636561",
+      "build/device-model/h750/after/benchmark.pcs": "99f47a3abef684e4012ec5dadbf9fc2d62b4dc5c7cad318ff3961537e82e3eb2",
+      "build/device-model/h750/after/benchmark.out": "f573ed33d4da35a33a0557b0c6c4b3da78a2b307a7327b6e3f56391a3d706cf2",
+      "docs/measurements/h750/cached/after.json": "3dede513d97595e4e345be8f29ce9796570a05dddcfb218a7373415f61377fcb"
+    },
+    "drdro": {
+      "build/device-model/h750/drdro/benchmark.elf": "561396c693eb6bb7298eb2c551db58437b9d697d6dc60f37932349018bfb2eec",
+      "build/device-model/h750/drdro/benchmark.pcs": "27dc77e319671aceb6898db394df96772a96120e0b5768524e2bdba4efcb0b5b",
+      "build/device-model/h750/drdro/benchmark.out": "4aa8179ccb3501ad0bc1cb6d1eb23a73db722e95f8e87c5adb67b207952c019a",
+      "docs/measurements/h750/cached/drdro.json": "e56f97f9951eecf7a90e7df25cb7276f5c8b0bd488ef9636c7facc99536ce0d4"
+    }
+  }
+}

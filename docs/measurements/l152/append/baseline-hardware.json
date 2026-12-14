@@ -1,0 +1,33 @@
+{
+  "sample": 0,
+  "functions": [],
+  "scope": "Append",
+  "scope_end": "Append+0x24c",
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append#1",
+      "cycles": 49933
+    },
+    {
+      "name": "Append+0x24c#1",
+      "cycles": 53223
+    },
+    {
+      "name": "Append#7",
+      "cycles": 66114
+    },
+    {
+      "name": "Append+0x24c#7",
+      "cycles": 75837
+    }
+  ]
+}

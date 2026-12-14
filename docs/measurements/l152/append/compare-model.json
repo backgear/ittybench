@@ -1,0 +1,195 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append",
+    "Append+0x24c",
+    "InRange+0x2e",
+    "InRange+0x32"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 909
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 987
+    },
+    {
+      "name": "Append",
+      "cycles": 2322
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 2627
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 2705
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 5481
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 5559
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 5976
+    },
+    {
+      "name": "Append",
+      "cycles": 49910
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 50215
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 50293
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 52831
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 52909
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53326
+    },
+    {
+      "name": "Append",
+      "cycles": 53444
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53531
+    },
+    {
+      "name": "Append",
+      "cycles": 53565
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 53870
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 53948
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 56696
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 56774
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 57191
+    },
+    {
+      "name": "Append",
+      "cycles": 57240
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 57545
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 57623
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 59363
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 59441
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 59858
+    },
+    {
+      "name": "Append",
+      "cycles": 62846
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 63151
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 63229
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 65925
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 66003
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66420
+    },
+    {
+      "name": "Append",
+      "cycles": 66538
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66625
+    },
+    {
+      "name": "Append",
+      "cycles": 66659
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 66964
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 67042
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 75449
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 75527
+    },
+    {
+      "name": "InRange+0x2e",
+      "cycles": 76084
+    },
+    {
+      "name": "InRange+0x32",
+      "cycles": 76162
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 76579
+    },
+    {
+      "name": "mark_end",
+      "cycles": 77458
+    }
+  ]
+}

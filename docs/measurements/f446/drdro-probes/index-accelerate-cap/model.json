@@ -1,0 +1,33 @@
+{
+  "sample": 128,
+  "functions": [
+    "entry=SynchroRefreshTimerIsr",
+    "return=0x2000037a"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "entry",
+      "cycles": 7,
+      "cycles_lo": 5,
+      "cycles_hi": 9
+    },
+    {
+      "name": "return",
+      "cycles": 595,
+      "cycles_lo": 531,
+      "cycles_hi": 758
+    },
+    {
+      "name": "mark_end",
+      "cycles": 614,
+      "cycles_lo": 548,
+      "cycles_hi": 779
+    }
+  ]
+}

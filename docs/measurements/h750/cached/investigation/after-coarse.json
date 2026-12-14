@@ -1,0 +1,151 @@
+{
+  "sample": 1,
+  "board": "h750",
+  "group": null,
+  "group_sample": 1,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134219304,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134219308,
+      "kind": "hbreak"
+    },
+    {
+      "name": "Plan",
+      "pc": 134221952,
+      "kind": "hbreak"
+    },
+    {
+      "name": "CopyPlan",
+      "pc": 134220722,
+      "kind": "hbreak"
+    },
+    {
+      "name": "Append",
+      "pc": 134221184,
+      "kind": "hbreak"
+    },
+    {
+      "name": "MotionSqrt",
+      "pc": 134223768,
+      "kind": "hbreak"
+    }
+  ],
+  "functions": [
+    "Plan",
+    "CopyPlan",
+    "Append",
+    "MotionSqrt"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "image_verified": false,
+  "first_hit": false,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Plan",
+      "cycles": 52
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 99
+    },
+    {
+      "name": "Append",
+      "cycles": 581
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 1236
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 1646
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 1937
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 2343
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 2661
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 2880
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 4950
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 5272
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 5675
+    },
+    {
+      "name": "Append",
+      "cycles": 5867
+    },
+    {
+      "name": "Append",
+      "cycles": 6279
+    },
+    {
+      "name": "Append",
+      "cycles": 6355
+    },
+    {
+      "name": "Append",
+      "cycles": 6755
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 7222
+    },
+    {
+      "name": "Append",
+      "cycles": 7417
+    },
+    {
+      "name": "Append",
+      "cycles": 7827
+    },
+    {
+      "name": "Append",
+      "cycles": 7897
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 8239
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 8897
+    },
+    {
+      "name": "mark_end",
+      "cycles": 9276
+    }
+  ]
+}

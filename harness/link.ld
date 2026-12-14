@@ -5,7 +5,7 @@ SECTIONS {
   .text : { KEEP(*(.vectors)) *(.text*) *(.rodata*) . = ALIGN(4); } > FLASH
   .ARM.exidx : { *(.ARM.exidx*) } > FLASH
   _sidata = .;
-  .data : AT(_sidata) { _sdata = .; *(.data*) . = ALIGN(4); _edata = .; } > RAM
+  .data : AT(_sidata) { _sdata = .; *(.data*) *(.RamFunc*) . = ALIGN(4); _edata = .; } > RAM
   .bss : { _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; end = .; _end = .; } > RAM
   _estack = ORIGIN(RAM) + LENGTH(RAM);
 }

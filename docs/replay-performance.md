@@ -1,80 +1,108 @@
-# Replay the same trace faster without changing its counts
+# How collection and replay stay fast
 
-Python replay and flamegraph generation took 240 seconds for the optimized
-servo-planner example. Predecoding instructions and accumulating flamegraphs
-by group reduced that to 70 seconds on the same saved trace.
+A trace can visit the same instruction millions of times. The harness avoids
+parsing that instruction millions of times, and avoids writing a trace at all
+when only region totals are needed. It still executes and counts every
+instruction; there is no workload sampling or shortcut around repeated loops.
 
-## Recorded before/after result
+## Aggregate inside QEMU when totals are enough
 
-These are single-run measurements, not medians. They include Python startup,
-ELF disassembly, trace replay, JSON output, and HTML generation. They exclude
-compilation and QEMU collection. Both runs used CPython 3.14.10 on an Intel
-Xeon E5-1650 at a nominal 3.20 GHz, Linux x86-64.
+`harness/run_fast.sh` loads a C plugin that updates region totals as QEMU
+executes. It writes aggregate records rather than one text line per executed
+instruction. Python reads those records to produce the usual JSON result.
 
-| Measurement | Previous implementation | Optimized implementation |
-|---|---:|---:|
-| Wall time | 240.42 s | 69.83 s |
-| User CPU time | 238.49 s | 69.36 s |
-| System CPU time | 0.51 s | 0.06 s |
-| Maximum RSS | 450,636 KiB | 116,052 KiB |
+The plugin gets instruction metadata and cost tables exported by `count.py`.
+When QEMU translates an instruction, the plugin finds its metadata and passes
+a pointer to the execution callback. The callback does not need to parse
+assembly or resolve symbols. Costs use integer units, including sixteenths
+of a cycle for M7, rather than floating-point calculations in the hot path.
 
-That is **3.44× faster**, with **74% less peak memory**. The input was
-`build/servo-isr/after/benchmark.pcs`: 91,236,172 bytes, containing 22,809,043
-PCs. Its SHA-256 was
-`96cd67619ad04700b8ad3e7710702734833778b4fc9694abb12cb592905e2b5b`.
+The next executed PC resolves the previous instruction's branch direction,
+so charging an instruction is delayed until that next PC arrives. Cache and
+other replay state still advance through untimed setup and audits. Aggregating
+the output does not mean executing only the marked regions.
 
-The before/after counter JSON matched byte for byte. The complete parsed
-flamegraph trees matched exactly, including node names, cycle sums, calls,
-instruction execution counts, and ordering. Separate drDRO checks matched
-counter JSON, binary model exports, and flamegraph trees for M3, M4F, and M7.
+Register reads are selective: M7 integer divides request their numerator and
+divisor, while ordinary instructions do not pay for a register snapshot.
+The measured operand bucket can override the static divide fallback.
 
-Local raw records are retained under `build/replay-performance/`:
+## Keep detailed traces compact and stream them
 
-- `before.time`, `after.time`: `/usr/bin/time` results.
-- `before.json`, `after.json`: counter outputs.
-- `environment.json`: interpreter, machine, input hashes, and source hashes.
-- `baseline-source/`: the previous Python implementation, saved before editing.
+Set `QB_PC_TRACE` when a flamegraph or later replay is needed. The plugin then
+writes each PC as a four-byte integer, without repeating disassembly text,
+symbol names, or formatting on every visit. M7 integer-division operands go
+in the separate `.divs` sidecar.
 
-These local artifacts live in ignored build output; this document preserves
-the measurements even if the build directory is removed.
+Python reads the PC stream in bounded chunks. It does not load the entire
+execution history into memory. Ordinary counting retains per-input totals
+and profiles; a flamegraph additionally retains its accumulated call trees.
+Full instruction logs are optional and select one input.
 
-## What changed
+The text trace remains useful as an independent collection path, but binary
+PCs avoid its text volume and parsing work. Neither format removes repeated
+visits: ten executions of one loop instruction remain ten events.
 
-1. **Decode once per ELF instruction.** Records contain symbol names/IDs,
-   all eight cost variants, literal addresses, call/IT/load-store flags,
-   instruction labels, and M3 fetch-line addresses. Replay no longer parses
-   assembly text or resolves symbols for every executed PC. Binary model
-   export consumes the same records.
-2. **Accumulate self costs, then total once.** Each executed instruction
-   updates one leaf under the current call-tree node. A return-address index
-   handles normal returns, recursion, and skipped frames without scanning the
-   whole stack per instruction. A postorder traversal computes inclusive costs;
-   its finalized result is memoized and invalidated if more instructions arrive.
-3. **Share one tree per declared group.** Explicit sample counts assign calls
-   directly to group trees; sample boundaries still reset the dynamic stack.
-   Per-sample instruction/cycle series remain separate. Legacy declarations
-   without counts retain a per-sample fallback until counts can be inferred.
+## Decode each distinct instruction once
 
-The streaming loop now keeps its state in local variables. M3 replay reuses
-zero memory counters and predecoded fetch-line tuples rather than allocating
-and sorting temporary collections for every instruction. None of these changes
-alters the timing rules, cache state across markers, or trace/plugin formats.
+Before replay, `count.py` disassembles the ELF and builds a record for each
+instruction address. It resolves the symbol, instruction size, literal address,
+call and IT flags, load/store information, label, and fetch-line metadata once.
 
-## Reproduce the timing
+Static cost choices are precomputed for the eight combinations of branch
+outcome, memory/dependency context, and IT state. The replay loop looks up a
+record and selects a variant rather than reparsing operands and classifying
+the instruction on every visit. Dynamic division operands and cache state
+remain dynamic; the table is not a cached answer for every execution of a PC.
 
-Keep the input ELF, semihost output, and PC trace unchanged between runs. From
-the ittybench root:
+Binary model export uses these same records. Python replay and plugin
+collection do not maintain separate handwritten instruction-cost tables.
+The tradeoff is upfront decoding and a metadata record per distinct address,
+which pays off when loops revisit those addresses.
 
-```sh
-/usr/bin/time -f 'wall_seconds=%e\nuser_seconds=%U\nsystem_seconds=%S\nmax_rss_kib=%M' \
-  -o /tmp/replay.time \
-  python3 harness/count.py build/servo-isr/after/benchmark.elf - \
-    build/servo-isr/after/benchmark.out --cpu m3 --ws 1 \
-    --pc-trace build/servo-isr/after/benchmark.pcs \
-    --flamegraph /tmp/replay.html > /tmp/replay.json
-```
+## Add flamegraph costs at the leaves
 
-Use `build/replay-performance/baseline-source/count.py` in place of
-`harness/count.py` to rerun the locally saved baseline. Its adjacent modules
-must stay with it. Cache warmth and background load can affect wall time;
-compare several runs before drawing conclusions about smaller differences.
+Each executed instruction updates its instruction leaf under the current
+call-tree frame. It does not add the same cost to every ancestor on every
+visit. After collection, one postorder traversal adds child totals to compute
+inclusive function costs and prepares the display tree.
+
+Finalized trees are cached for later consumers. Adding another instruction
+invalidates that cache. The instruction PC keys the leaf, so replay need not
+format or hash a fresh disassembly label on each execution.
+
+A return-address index finds matching frames without scanning the whole call
+stack for every ordinary instruction. Stack changes handle calls, returns,
+and symbol-crossing tail transfers. This is bookkeeping for the single-thread
+fixture, not an interrupt unwinder.
+
+## Share trees across samples of a group
+
+A declaration such as `fractional-sync 64` tells replay which 64 samples belong
+together. Their instruction costs accumulate directly into one group tree,
+while each sample still has its own instruction/cycle totals and starts with
+a fresh dynamic call stack. There is no need to build and then merge 64 copies
+of the same tree structure.
+
+Old declarations without explicit sample counts retain per-sample trees until
+the group sizes can be inferred. Explicit counts avoid that extra storage and
+merge work. Tree memory follows the distinct call paths and instruction leaves,
+not the number of executions of a hot instruction.
+
+## Keep the Python loop small
+
+Replay keeps frequently used state and operations in local variables. It
+reuses zero memory-stat counters and predecoded M3 fetch-line tuples rather
+than allocating temporary collections and recomputing line boundaries for
+every instruction. These are small savings applied to every event in a long
+stream.
+
+The remaining work still grows with the number of executed instructions.
+Collection uses one instruction per QEMU translation block and runs a callback
+for each execution, so it still pays substantial per-instruction overhead.
+Request aggregate totals when that is enough; retain a compact trace when
+instruction attribution is worth the storage and replay time.
+
+These implementation tricks do not change the timing rules. Tests compare
+plugin, text, and compact-PC results, and flamegraph leaf sums must equal the
+counted region totals. That checks implementation consistency, not hardware
+timing accuracy; see [using estimates](using_estimates.md) for interpretation.

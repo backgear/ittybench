@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-step CYCCNT: assumed overhead subtraction</title>
+<style>
+:root {color-scheme:light dark; font:15px system-ui,sans-serif} body {margin:1.5rem}
+p {max-width:105ch} .warn {border-left:4px solid #c98a27; padding-left:.8rem}
+.controls {display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+select,input,button {font:inherit;padding:.2rem} input {width:5rem}
+.scroll {overflow:auto;max-height:65vh;border:1px solid #888}
+table {border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;width:100%}
+th,td {padding:.3rem .5rem;border-bottom:1px solid #8885;border-right:1px solid #8884;white-space:nowrap;text-align:right}
+th {position:sticky;top:0;background:Canvas;z-index:2} .left {text-align:left}
+code,.asm {font:12px ui-monospace,monospace} .hardware {background:#39805222}
+.negative {background:#cb554433} .dim {opacity:.65} details {margin:1rem 0}
+</style>
+<h1>Single-step CYCCNT: hardware minus 11</h1>
+<p id="summary"></p>
+<p class="warn"><b>This subtraction is an assumption, not a calibration.</b> Each corrected value is raw stop-to-stop cycles minus the entered constant. Values are not clamped at zero. Single-stepping changes issue/overlap, pipeline, IT handling, and memory state; corrected values are not guaranteed uninterrupted instruction costs.</p>
+<div class="controls"><label>Subtract cycles per step <input id="subtract" type="number" value="0" step=".5"></label><span id="totals"></span></div>
+<p id="control" class="warn" hidden></p>
+<details open><summary>Function cross-check: observed entry → after return</summary>
+<p>Inclusive times include descendants and the return instruction, but exclude the caller's call instruction. Exclusive totals subtract descendants. Different invocations are a range; repeated runs are combined only when their full PC sequences match. These totals cross-check the trace bookkeeping, not normal dual-issue timing.</p>
+<div class="scroll"><table id="functions"></table></div></details>
+<h2>Instructions</h2>
+<p>Every row charges the transition to the <b>previous instruction</b>. Q# is the corresponding execution-row number in the QEMU report. Device-only or changed code has no model estimate. A PC transition is one GDB stepi, not proof that a predicated instruction had effects.</p>
+<div class="controls"><label>Symbol <select id="symbol"></select></label><button id="previous">← Rows</button><button id="next">Rows →</button><span id="page"></span></div>
+<div class="scroll"><table id="listing"></table></div>
+<details><summary id="diagnosticsummary"></summary><pre id="diagnostics"></pre></details>
+<script type="application/json" id="data">REPORT_DATA</script>
+<script>
+'use strict';
+const report=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const range=values=>{const a=Math.min(...values),b=Math.max(...values);return a===b?fmt(a):fmt(a)+'–'+fmt(b)};
+let page=0;
+el('subtract').value=report.subtract;
+el('summary').textContent=`${report.board}, input ${report.sample}; completed runs ${report.runs.join(', ')}. Full PC sequences match across these runs. QEMU path aligned: ${report.model_aligned}.`;
+el('symbol').innerHTML='<option value="">All</option>'+[...new Set(report.rows.map(r=>r.symbol))].sort().map(s=>`<option>${esc(s)}</option>`).join('');
+function draw() {
+ const overhead=Number(el('subtract').value);
+ document.querySelector('h1').textContent=overhead===0?'Single-step CYCCNT: raw hardware cycles':`Single-step CYCCNT: hardware minus ${fmt(overhead)}`;
+ if(report.controls){
+  const controls=report.controls.runs.map(r=>r.cycles),normal=controls.reduce((a,b)=>a+b,0)/controls.length,raw=report.totals[0].raw;
+  el('control').hidden=false;
+  el('control').textContent=`Independent marker-only controls: ${controls.join(', ')} cycles. Raw stepped total: ${raw} (${((raw/normal-1)*100).toFixed(1)}% versus their mean). Same ELF, input, and marker endpoints; no interior probes in the controls. This gap is not corrected by the subtraction field.`;
+ }
+ el('totals').textContent=report.totals.map(t=>`run ${t.run}: ${t.raw} raw → ${fmt(t.raw-overhead*t.steps)} corrected (${t.steps} steps)`).join('; ');
+ const groups=new Map();
+ for(const f of report.functions){if(!groups.has(f.symbol))groups.set(f.symbol,[]);groups.get(f.symbol).push(f)}
+ let output='<thead><tr><th class="left">Function</th><th>Calls/run</th><th>Raw inclusive</th><th>Inclusive − overhead</th><th>Model inclusive</th><th>Exclusive corrected sum/run</th></tr></thead><tbody>';
+ for(const [symbol,frames] of [...groups].sort((a,b)=>a[0].localeCompare(b[0]))){
+  const models=frames.map(f=>f.model_estimated),exclusive=report.runs.map(run=>frames.filter(f=>f.run===run).reduce((sum,f)=>sum+f.exclusive_raw-overhead*f.exclusive_steps,0));
+  const calls=report.runs.map(run=>frames.filter(f=>f.run===run).length);
+  output+=`<tr><td class="left">${esc(symbol)}</td><td>${range(calls)}</td><td>${range(frames.map(f=>f.raw))}</td><td class="hardware">${range(frames.map(f=>f.raw-overhead*f.steps))}</td><td>${models.every(x=>x!==null)?range(models):'—'}</td><td>${range(exclusive)}</td></tr>`;
+ }
+ el('functions').innerHTML=output+'</tbody>';
+ const rows=report.rows.filter(r=>!el('symbol').value||r.symbol===el('symbol').value),size=250;
+ page=Math.max(0,Math.min(page,Math.ceil(rows.length/size)-1));
+ el('page').textContent=`${rows.length?page*size+1:0}–${Math.min(rows.length,(page+1)*size)} of ${rows.length}`;
+ output='<thead><tr><th>Step</th><th>Q#</th><th class="left">Device PC · symbol</th><th class="left">Instruction executed</th><th>Estimated [band]</th><th>Raw hardware</th><th>Hardware − '+fmt(overhead)+'</th><th>Corrected − est.</th></tr></thead><tbody>';
+ for(const row of rows.slice(page*size,(page+1)*size)){
+  const corrected=row.raw.map(v=>v-overhead),model=row.model;
+  const tip=`Runs ${report.runs.join(', ')}; raw ${row.raw.join(', ')}; next PC 0x${row.next_pc.toString(16)}`;
+  output+=`<tr title="${esc(tip)}"><td>${row.index}</td><td>${row.model_index===null?'—':row.model_index}</td><td class="left asm">0x${row.pc.toString(16)} ${esc(row.label)}</td><td class="left asm">${esc(row.assembly)}</td><td>${model?`${model.estimated} [${model.low}–${model.high}]`:'—'}</td><td>${range(row.raw)}</td><td class="hardware${Math.min(...corrected)<0?' negative':''}">${range(corrected)}</td><td>${model?range(corrected.map(v=>v-model.estimated)):'—'}</td></tr>`;
+ }
+ el('listing').innerHTML=output+'</tbody>';
+}
+el('subtract').onchange=draw;
+el('symbol').onchange=()=>{page=0;draw()};
+el('previous').onclick=()=>{page--;draw()};el('next').onclick=()=>{page++;draw()};
+el('diagnosticsummary').textContent=`${report.diagnostics.length} mapping notes (no model cost invented)`;
+el('diagnostics').textContent=JSON.stringify(report.diagnostics,null,2);
+draw();
+</script></html>

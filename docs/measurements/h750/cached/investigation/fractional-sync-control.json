@@ -1,0 +1,38 @@
+{
+  "sample": 65,
+  "board": "h750",
+  "group": "fractional-sync",
+  "group_sample": 1,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134219216,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134219220,
+      "kind": "hbreak"
+    }
+  ],
+  "functions": [],
+  "scope": null,
+  "scope_end": null,
+  "image_verified": false,
+  "first_hit": false,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "mark_end",
+      "cycles": 286
+    }
+  ]
+}

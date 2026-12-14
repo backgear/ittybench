@@ -1,0 +1,36 @@
+{
+ "disabled": {
+  "min": 168,
+  "max": 168,
+  "mean": 168.0,
+  "n": 1,
+  "cycles": {
+   "ws": 3,
+   "min_lo": 384,
+   "max_hi": 528,
+   "mean_lo": 384.0,
+   "mean_hi": 528.0,
+   "mean_est": 417.0,
+   "mean_flash_stall": 6.0,
+   "model": "stm32f411-estimate-v1",
+   "mean_icache_hits": 3.0,
+   "mean_icache_misses": 1.0,
+   "mean_dcache_hits": 0.0,
+   "mean_dcache_misses": 1.0,
+   "mean_sram_fetch_cycles": 138.0
+  },
+  "series": [
+   [
+    168,
+    384,
+    417,
+    528
+   ]
+  ],
+  "profile": {
+   "SynchroRefreshTimerIsr": 164,
+   "tick": 3,
+   "__SynchroRefreshTimerIsr_veneer": 1
+  }
+ }
+}
