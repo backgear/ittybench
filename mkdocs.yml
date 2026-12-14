@@ -1,0 +1,51 @@
+site_name: ittybench cycle models
+site_description: Cortex-M cycle estimates, hardware comparisons, and collection guides
+site_dir: build/site
+dev_addr: 127.0.0.1:8010
+
+nav:
+  - Overview: README.md
+  - Cycle models:
+      - Using estimates for ISR budgets: using_estimates.md
+      - Comparison and shared rules: cycle_model_comparison.md
+      - Cortex-M3: m3.md
+      - Cortex-M4F: m4.md
+      - Cortex-M7: m7.md
+  - Hardware collection:
+      - Overview and reconciliation: device/README.md
+      - Start-to-end capture: device/normal.md
+      - Division hello world: source/examples/division/README.md
+      - Breakpoint sweeps: device/sweep.md
+      - Sweep reports: device/sweep_report.md
+      - Single stepping: device/step.md
+      - H723 calibration suite: device/capture_suite.md
+      - L431 setup: device/l431.md
+      - Flash and SRAM checks: source/examples/cyccnt-checks/README.md
+  - How replay stays fast: replay-performance.md
+
+not_in_nav: |
+  /m3-m4.md
+
+hooks:
+  - mkdocs_hooks.py
+
+watch:
+  - examples/cyccnt-checks/README.md
+  - examples/division/README.md
+  - examples/division/main.c
+  - examples/division/run.sh
+  - examples/division/platformio.ini
+  - examples/division/device.sh
+  - examples/division/scaling.py
+  - harness/count.py
+  - harness/f411.py
+  - harness/m7.py
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+
+theme:
+  name: mkdocs

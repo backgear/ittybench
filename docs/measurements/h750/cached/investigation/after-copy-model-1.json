@@ -1,0 +1,59 @@
+{
+  "sample": 1,
+  "functions": [
+    "copy_enter=CopyPlan",
+    "copy_return=CopyPlan+0x40",
+    "copy1_before=Plan+0x14",
+    "copy1_after=Plan+0x18"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "copy1_before",
+      "cycles": 47,
+      "cycles_lo": 44,
+      "cycles_hi": 51
+    },
+    {
+      "name": "copy_enter",
+      "cycles": 51,
+      "cycles_lo": 47,
+      "cycles_hi": 56
+    },
+    {
+      "name": "copy_return",
+      "cycles": 774,
+      "cycles_lo": 729,
+      "cycles_hi": 1075
+    },
+    {
+      "name": "copy1_after",
+      "cycles": 781,
+      "cycles_lo": 735,
+      "cycles_hi": 1083
+    },
+    {
+      "name": "copy_enter",
+      "cycles": 9259,
+      "cycles_lo": 6614,
+      "cycles_hi": 12630
+    },
+    {
+      "name": "copy_return",
+      "cycles": 9982,
+      "cycles_lo": 7296,
+      "cycles_hi": 13649
+    },
+    {
+      "name": "mark_end",
+      "cycles": 10041,
+      "cycles_lo": 7348,
+      "cycles_hi": 13716
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "sample": 129,
+  "board": "h750",
+  "group": "index-accelerate-cap",
+  "group_sample": 1,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134219216,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134219220,
+      "kind": "hbreak"
+    },
+    {
+      "name": "tail",
+      "pc": 603980630,
+      "kind": "hbreak"
+    }
+  ],
+  "functions": [
+    "tail=SynchroRefreshTimerIsr+0x34e"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "image_verified": false,
+  "first_hit": true,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "tail",
+      "cycles": 335
+    },
+    {
+      "name": "mark_end",
+      "cycles": 376
+    }
+  ]
+}

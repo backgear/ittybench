@@ -1,0 +1,99 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append",
+    "Append+0x24c",
+    "CopyPlan",
+    "CopyPlan+0x3e"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 49
+    },
+    {
+      "name": "CopyPlan+0x3e",
+      "cycles": 940
+    },
+    {
+      "name": "Append",
+      "cycles": 2387
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 5913
+    },
+    {
+      "name": "Append",
+      "cycles": 49929
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53219
+    },
+    {
+      "name": "Append",
+      "cycles": 53335
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53415
+    },
+    {
+      "name": "Append",
+      "cycles": 53444
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 56935
+    },
+    {
+      "name": "Append",
+      "cycles": 56983
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 59452
+    },
+    {
+      "name": "Append",
+      "cycles": 62457
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 65887
+    },
+    {
+      "name": "Append",
+      "cycles": 66001
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66081
+    },
+    {
+      "name": "Append",
+      "cycles": 66110
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 75833
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 75897
+    },
+    {
+      "name": "CopyPlan+0x3e",
+      "cycles": 76788
+    },
+    {
+      "name": "mark_end",
+      "cycles": 76834
+    }
+  ]
+}

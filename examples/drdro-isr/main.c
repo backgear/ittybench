@@ -12,8 +12,9 @@ static TIM_TypeDef counters[SCALES_COUNT];
 static TIM_HandleTypeDef timers[SCALES_COUNT];
 static rampsHandler_t state;
 
-__attribute__((noinline)) void mark_begin(void) { __asm__ volatile("" ::: "memory"); }
-__attribute__((noinline)) void mark_end(void) { __asm__ volatile("" ::: "memory"); }
+#include "../../harness/device/markers.h"
+__attribute__((noinline)) void mark_begin(void) { ITTY_BEGIN(); }
+__attribute__((noinline)) void mark_end(void) { ITTY_END(); }
 
 #define CHECK(test) do { if (!(test)) { semi_puts("# FAIL: " #test "\n"); semi_exit(1); } } while (0)
 

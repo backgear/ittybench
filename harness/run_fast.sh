@@ -21,6 +21,6 @@ timeout "${QB_TIMEOUT:-900}" "${QB_QEMU:-qemu-system-arm}" -M "$MACHINE" \
   -chardev "file,id=semi,path=$2.out" \
   -semihosting-config enable=on,target=native,chardev=semi \
   -kernel "$1" -accel tcg,one-insn-per-tb=on \
-  -plugin "$2.plugin.so,model=$2.model,out=$2.regions${QB_PC_TRACE:+,trace=$QB_PC_TRACE}"
+  -plugin "$2.plugin.so,model=$2.model,out=$2.regions,divisions=${QB_PC_TRACE:-$2}.divs${QB_PC_TRACE:+,trace=$QB_PC_TRACE}"
 python3 -I "$QB/count.py" "$1" - "$2.out" --cpu "${QB_CPU:-m3}" --ws "$WS" --binary "$2.regions" > "$2.json.tmp"
 mv "$2.json.tmp" "$2.json"

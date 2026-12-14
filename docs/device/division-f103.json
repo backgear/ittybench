@@ -1,0 +1,640 @@
+{
+  "description": "Uninterrupted division repeat sweep on an F103-compatible Cortex-M3; no timing-model edits",
+  "capture_directory": "build/division-f103/run-02",
+  "device_id": "0x000fa410",
+  "cpuid": "0x412fc231",
+  "reported_flash_bytes": 65536,
+  "probe": "ST-LINK V2J46S7, API v2",
+  "dap_id": "0x2ba01477",
+  "clock_hz": 8000000,
+  "clock_source": "internal HSI",
+  "flash_wait_states": 0,
+  "interrupts": "disabled",
+  "compiler": "arm-none-eabi-gcc 12.3.1, PlatformIO pinned toolchain",
+  "optimization": "-Os, no LTO, soft-float",
+  "model_cpu": "m3",
+  "model_wait_states": 0,
+  "repeats": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "semantics": "Raw self-timed hardware cycles; no step correction or overhead subtraction. Only the scaling report subtracts its zero-repeat baseline.",
+  "baseline_cycles": 19,
+  "iteration_cycles": [
+    16,
+    17,
+    19,
+    23
+  ],
+  "all_three_runs_identical": true,
+  "capture_plan": {
+    "status": "complete",
+    "board": "f103",
+    "elf_sha256": "59cf0c600658fc4465ecc2cd2573fcf85efaacb5565200515d115b840b2c7288",
+    "count": 36,
+    "capacity": 512,
+    "runs": 3,
+    "flash": true,
+    "dap_id": 731911287,
+    "openocd": [
+      "openocd",
+      "-f",
+      "interface/stlink.cfg",
+      "-c",
+      "set CPUTAPID 0x2ba01477",
+      "-f",
+      "target/stm32f1x.cfg",
+      "-c",
+      "reset_config none",
+      "-c",
+      "adapter speed 1000"
+    ],
+    "source_sha256": {
+      "harness/device/platformio.ini": "ef4e7cec99a79120a59bec95eb1ae9f31cd10bf0049ea69ffcc0521001539550",
+      "harness/device/step.py": "5f0a67b7076c81cddd52da687f601ca496be4d2f84cb53669ec78f3126dba98f",
+      "harness/device/sweep_report.py": "a9dc058992070ca638847ca6850fb41668328a706ed9662f81532808498434f0",
+      "harness/device/markers.h": "2e03452338cce6ee8dd70a156307a72b5f4a386682b37e066e70f4c4f3a1ade1",
+      "harness/device/capture_suite.py": "958c69ce10de28dfe53fe034bdf76e08c25c84173627c5cc199fb71541e24d5d",
+      "harness/device/sweep.py": "55ed7ee998c52730b805206dbc6df1fa054b3013bb1724057a5e7f4dc98f4857",
+      "harness/device/runtime.c": "2004dde4c3674daab329ee69f883433c916776dfaa2a803b4368f2f8e633149e",
+      "harness/device/normal.py": "b947793e72e950adb746863324a87cf633c31a386f6392fbcd4b5f84369c094e",
+      "examples/division/run.sh": "82e84c88dea157bfbe0f2b486538a7721172c3128b52a5bbb3b45bd10c46f52c",
+      "examples/division/platformio.ini": "3e215a9ffe73070692e58e4bf592e2f620f790a2986f5da504a3ba2e7242fccb",
+      "examples/division/device.sh": "c6273d0066accb105f717fcfcd8d302f6b68c496aca744b5af5140e4cb56d48e",
+      "examples/division/main.c": "d080f64c810720920b116e03e5c3f67b7b1a4fe5dacce4bf5532c7ac2ade8e1c",
+      "examples/division/scaling.py": "e8c183c70b78e0eddf99d8d0184f3fcbfd17265a6d4c58b6ce74e7057b443384"
+    },
+    "completed_runs": 3
+  },
+  "artifact_sha256": {
+    "build/division-f103/run-02/hardware/firmware.elf": "59cf0c600658fc4465ecc2cd2573fcf85efaacb5565200515d115b840b2c7288",
+    "build/division-f103/run-02/hardware/identity.log": "42c9bfa77a44e8a59f1a1480e6693f9f3cad495cc3654f288838748d0cdd7bb3",
+    "build/division-f103/run-02/hardware/normal.gdb": "aafba2e00665baab846f9d2aff36ee27bec4e714f6159f7c92c60c070dff7ae2",
+    "build/division-f103/run-02/hardware/normal.log": "3438bd9d7a174095414e0a811b0c7dad02be7f2204f4d0d5cee4b6ce159b60a4",
+    "build/division-f103/run-02/model/benchmark.elf": "50b73b444ce4972bab4640795cc1990fd04168d39f0503308f7f3a7437663a7b",
+    "build/division-f103/run-02/model/benchmark.model": "0e490402233065a1af32bc4246aca16458242226249ab6773bf592766cbfc3cc",
+    "build/division-f103/run-02/model/benchmark.regions": "5e01403e8bf9fa39ed8a7714d5987ae2d8ba96c89d8c150793b7992df3fb6fc1",
+    "build/division-f103/run-02/model/benchmark.pcs": "e461e0ba8bdee5f81584566780285a0fccc0458ccaa91bc98a53de3be25551c0",
+    "build/division-f103/run-02/model/benchmark.out": "3575b5ff79199e22723cce0b43ba78868cb21aa2878a6d064e2e84b8e410aec2",
+    "build/division-f103/run-02/model/benchmark.json": "823ac6fba5376d90e7e7d3a0f4baaf388998eed9453ad0bdb5f91ccf4b36ef67",
+    "build/division-f103/run-02/model-run.log": "547ca4081dd1a4c70edad48a656a25385748678e29a06112968e160820065afc",
+    "build/division-f103/run-02/build.log": "17b08c33b6e38dfe8f871d3b8ece9f9ef1ba08f96b8409016f65cbec2541b3bf",
+    "build/division-f103/run-02/hardware/normal-000.bin": "a8bf356ca67c88ba8c9ae73097e8455d66349c8580814dc12f98994a3cfeb335",
+    "build/division-f103/run-02/hardware/normal-000.json": "1b9078ecdab602d8385760755a7292dd3c8e2ac335f4ed8253008821cdbda5e5",
+    "build/division-f103/run-02/hardware/normal-001.bin": "a8bf356ca67c88ba8c9ae73097e8455d66349c8580814dc12f98994a3cfeb335",
+    "build/division-f103/run-02/hardware/normal-001.json": "460656f31f4813e3915a77c026417ad46ea4b27324fff43631d99f72e74bdfdd",
+    "build/division-f103/run-02/hardware/normal-002.bin": "a8bf356ca67c88ba8c9ae73097e8455d66349c8580814dc12f98994a3cfeb335",
+    "build/division-f103/run-02/hardware/normal-002.json": "fd6100aa36e307bc485ed4cc2b6d49df8aae7f29d577cbfca3a43df18a503e2f"
+  },
+  "hardware_runs": [
+    {
+      "run": 0,
+      "status": 2,
+      "exit_code": 0,
+      "clock_hz": 8000000,
+      "count": 36,
+      "overhead_cycles": 11,
+      "overhead_subtracted": false,
+      "cycles": [
+        22,
+        23,
+        25,
+        29,
+        19,
+        35,
+        51,
+        83,
+        147,
+        275,
+        531,
+        1043,
+        19,
+        36,
+        53,
+        87,
+        155,
+        291,
+        563,
+        1107,
+        19,
+        38,
+        57,
+        95,
+        171,
+        323,
+        627,
+        1235,
+        19,
+        42,
+        65,
+        111,
+        203,
+        387,
+        755,
+        1491
+      ],
+      "groups": [
+        {
+          "name": "division",
+          "start": 0,
+          "count": 4
+        },
+        {
+          "name": "division-repeat-0",
+          "start": 4,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-1",
+          "start": 12,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-2",
+          "start": 20,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-3",
+          "start": 28,
+          "count": 8
+        }
+      ],
+      "log": "division 4\ndivision-repeat-0 8\ndivision-repeat-1 8\ndivision-repeat-2 8\ndivision-repeat-3 8\n# division audits passed\n"
+    },
+    {
+      "run": 1,
+      "status": 2,
+      "exit_code": 0,
+      "clock_hz": 8000000,
+      "count": 36,
+      "overhead_cycles": 11,
+      "overhead_subtracted": false,
+      "cycles": [
+        22,
+        23,
+        25,
+        29,
+        19,
+        35,
+        51,
+        83,
+        147,
+        275,
+        531,
+        1043,
+        19,
+        36,
+        53,
+        87,
+        155,
+        291,
+        563,
+        1107,
+        19,
+        38,
+        57,
+        95,
+        171,
+        323,
+        627,
+        1235,
+        19,
+        42,
+        65,
+        111,
+        203,
+        387,
+        755,
+        1491
+      ],
+      "groups": [
+        {
+          "name": "division",
+          "start": 0,
+          "count": 4
+        },
+        {
+          "name": "division-repeat-0",
+          "start": 4,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-1",
+          "start": 12,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-2",
+          "start": 20,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-3",
+          "start": 28,
+          "count": 8
+        }
+      ],
+      "log": "division 4\ndivision-repeat-0 8\ndivision-repeat-1 8\ndivision-repeat-2 8\ndivision-repeat-3 8\n# division audits passed\n"
+    },
+    {
+      "run": 2,
+      "status": 2,
+      "exit_code": 0,
+      "clock_hz": 8000000,
+      "count": 36,
+      "overhead_cycles": 11,
+      "overhead_subtracted": false,
+      "cycles": [
+        22,
+        23,
+        25,
+        29,
+        19,
+        35,
+        51,
+        83,
+        147,
+        275,
+        531,
+        1043,
+        19,
+        36,
+        53,
+        87,
+        155,
+        291,
+        563,
+        1107,
+        19,
+        38,
+        57,
+        95,
+        171,
+        323,
+        627,
+        1235,
+        19,
+        42,
+        65,
+        111,
+        203,
+        387,
+        755,
+        1491
+      ],
+      "groups": [
+        {
+          "name": "division",
+          "start": 0,
+          "count": 4
+        },
+        {
+          "name": "division-repeat-0",
+          "start": 4,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-1",
+          "start": 12,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-2",
+          "start": 20,
+          "count": 8
+        },
+        {
+          "name": "division-repeat-3",
+          "start": 28,
+          "count": 8
+        }
+      ],
+      "log": "division 4\ndivision-repeat-0 8\ndivision-repeat-1 8\ndivision-repeat-2 8\ndivision-repeat-3 8\n# division audits passed\n"
+    }
+  ],
+  "model_results": {
+    "division": {
+      "min": 4,
+      "max": 4,
+      "mean": 4.0,
+      "n": 4,
+      "cycles": {
+        "ws": 0,
+        "min_lo": 7.0,
+        "max_hi": 20.0,
+        "mean_lo": 7.0,
+        "mean_hi": 20.0,
+        "mean_est": 12.0,
+        "mean_flash_stall": 0.0
+      },
+      "series": [
+        [
+          4,
+          7.0,
+          12.0,
+          20.0
+        ],
+        [
+          4,
+          7.0,
+          12.0,
+          20.0
+        ],
+        [
+          4,
+          7.0,
+          12.0,
+          20.0
+        ],
+        [
+          4,
+          7.0,
+          12.0,
+          20.0
+        ]
+      ],
+      "profile": {
+        "main": 16
+      }
+    },
+    "division-repeat-0": {
+      "min": 3,
+      "max": 515,
+      "mean": 130.0,
+      "n": 8,
+      "cycles": {
+        "ws": 0,
+        "min_lo": 4.0,
+        "max_hi": 1798.0,
+        "mean_lo": 210.375,
+        "mean_hi": 450.5,
+        "mean_est": 306.625,
+        "mean_flash_stall": 0.0
+      },
+      "series": [
+        [
+          3,
+          4.0,
+          5.0,
+          6.0
+        ],
+        [
+          11,
+          17.0,
+          24.0,
+          34.0
+        ],
+        [
+          19,
+          30.0,
+          43.0,
+          62.0
+        ],
+        [
+          35,
+          56.0,
+          81.0,
+          118.0
+        ],
+        [
+          67,
+          108.0,
+          157.0,
+          230.0
+        ],
+        [
+          131,
+          212.0,
+          309.0,
+          454.0
+        ],
+        [
+          259,
+          420.0,
+          613.0,
+          902.0
+        ],
+        [
+          515,
+          836.0,
+          1221.0,
+          1798.0
+        ]
+      ],
+      "profile": {
+        "main": 1040
+      }
+    },
+    "division-repeat-1": {
+      "min": 3,
+      "max": 515,
+      "mean": 130.0,
+      "n": 8,
+      "cycles": {
+        "ws": 0,
+        "min_lo": 4.0,
+        "max_hi": 1798.0,
+        "mean_lo": 210.375,
+        "mean_hi": 450.5,
+        "mean_est": 306.625,
+        "mean_flash_stall": 0.0
+      },
+      "series": [
+        [
+          3,
+          4.0,
+          5.0,
+          6.0
+        ],
+        [
+          11,
+          17.0,
+          24.0,
+          34.0
+        ],
+        [
+          19,
+          30.0,
+          43.0,
+          62.0
+        ],
+        [
+          35,
+          56.0,
+          81.0,
+          118.0
+        ],
+        [
+          67,
+          108.0,
+          157.0,
+          230.0
+        ],
+        [
+          131,
+          212.0,
+          309.0,
+          454.0
+        ],
+        [
+          259,
+          420.0,
+          613.0,
+          902.0
+        ],
+        [
+          515,
+          836.0,
+          1221.0,
+          1798.0
+        ]
+      ],
+      "profile": {
+        "main": 1040
+      }
+    },
+    "division-repeat-2": {
+      "min": 3,
+      "max": 515,
+      "mean": 130.0,
+      "n": 8,
+      "cycles": {
+        "ws": 0,
+        "min_lo": 4.0,
+        "max_hi": 1798.0,
+        "mean_lo": 210.375,
+        "mean_hi": 450.5,
+        "mean_est": 306.625,
+        "mean_flash_stall": 0.0
+      },
+      "series": [
+        [
+          3,
+          4.0,
+          5.0,
+          6.0
+        ],
+        [
+          11,
+          17.0,
+          24.0,
+          34.0
+        ],
+        [
+          19,
+          30.0,
+          43.0,
+          62.0
+        ],
+        [
+          35,
+          56.0,
+          81.0,
+          118.0
+        ],
+        [
+          67,
+          108.0,
+          157.0,
+          230.0
+        ],
+        [
+          131,
+          212.0,
+          309.0,
+          454.0
+        ],
+        [
+          259,
+          420.0,
+          613.0,
+          902.0
+        ],
+        [
+          515,
+          836.0,
+          1221.0,
+          1798.0
+        ]
+      ],
+      "profile": {
+        "main": 1040
+      }
+    },
+    "division-repeat-3": {
+      "min": 3,
+      "max": 515,
+      "mean": 130.0,
+      "n": 8,
+      "cycles": {
+        "ws": 0,
+        "min_lo": 4.0,
+        "max_hi": 1798.0,
+        "mean_lo": 210.375,
+        "mean_hi": 450.5,
+        "mean_est": 306.625,
+        "mean_flash_stall": 0.0
+      },
+      "series": [
+        [
+          3,
+          4.0,
+          5.0,
+          6.0
+        ],
+        [
+          11,
+          17.0,
+          24.0,
+          34.0
+        ],
+        [
+          19,
+          30.0,
+          43.0,
+          62.0
+        ],
+        [
+          35,
+          56.0,
+          81.0,
+          118.0
+        ],
+        [
+          67,
+          108.0,
+          157.0,
+          230.0
+        ],
+        [
+          131,
+          212.0,
+          309.0,
+          454.0
+        ],
+        [
+          259,
+          420.0,
+          613.0,
+          902.0
+        ],
+        [
+          515,
+          836.0,
+          1221.0,
+          1798.0
+        ]
+      ],
+      "profile": {
+        "main": 1040
+      }
+    }
+  }
+}

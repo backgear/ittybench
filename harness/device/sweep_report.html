@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYCCNT paired interval report</title>
+<style>
+:root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
+body { margin: 1.5rem; }
+h1 { margin-bottom: .4rem; }
+p { max-width: 100ch; }
+code, .asm { font: 12px ui-monospace, monospace; }
+.controls { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin: .8rem 0; }
+label { white-space: nowrap; }
+select, input, button { font: inherit; padding: .25rem; }
+input { width: 5rem; }
+.scroll { overflow: auto; max-height: 72vh; border: 1px solid #888; }
+table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+th, td { border-right: 1px solid #8886; border-bottom: 1px solid #8886; padding: .25rem .45rem; }
+th { background: Canvas; position: sticky; top: 0; z-index: 3; }
+thead tr:nth-child(2) th { top: 4rem; }
+.pairhead { height: 3.5rem; min-width: 18rem; max-width: 26rem; font-size: 12px; }
+.dis { position: sticky; left: 0; background: Canvas; z-index: 1; white-space: nowrap; min-width: 36rem; }
+th.dis { z-index: 5; }
+.per { text-align: right; }
+.range { background: #4986bd24; text-align: right; vertical-align: top; min-width: 6rem; }
+.actual { background: #39805228; }
+.bad { background: #d35b4b35; }
+.empty { color: #888; text-align: center; }
+.dim { opacity: .65; }
+small { font-size: 11px; }
+.sub { display: block; font-size: 11px; opacity: .8; }
+.warn { border-left: 4px solid #ca8b23; padding-left: .8rem; }
+#diagnostics td { max-width: 80ch; overflow-wrap: anywhere; }
+details { margin-top: 1rem; }
+</style>
+<h1>CYCCNT paired intervals</h1>
+<p id="summary"></p>
+<p class="warn">Each right-hand column group measures one pairing. Its cells span the <b>executed interval
+[start hit, end hit)</b>, including calls and branches. Actual cycles are not assigned to individual
+instructions. Repetitions of the <em>same matched occurrence</em> show an actual min–max range;
+no subtraction crosses resets. Debugger disturbance remains in the actual values.</p>
+<p id="model"></p>
+<div class="controls">
+<label>Symbol <select id="symbol"></select></label>
+<label>Pass <select id="phase"></select></label>
+<label>Pairings per page <input id="columns" type="number" min="1" max="16" value="6"></label>
+<button id="previous">← Pairings</button><button id="next">Pairings →</button><span id="page"></span>
+</div>
+<div class="controls">
+<label>First execution row <input id="row" type="number" min="0" value="0"></label>
+<label>Rows <input id="rowcount" type="number" min="20" max="1000" value="250"></label>
+<button id="up">← Rows</button><button id="down">Rows →</button>
+<button id="jump">Jump to first interval</button><span id="rowpage"></span>
+</div>
+<div class="scroll"><table id="listing"></table></div>
+<p class="dim">The left side follows QEMU execution order: a loop displays the same PC more than once.
+Device PCs and labels are shown when checked symbol/offset mapping succeeds; otherwise the row is
+explicitly labelled QEMU-only. Estimates use the complete preceding fetch history, not a cold replay
+of each interval. The model excludes the begin-marker body; the hardware does not.</p>
+<details><summary id="controlsummary"></summary><div id="controls"></div></details>
+<details><summary id="diagnosticsummary"></summary><table id="diagnostics"></table></details>
+<details><summary>Inputs and verification</summary><pre id="provenance"></pre></details>
+<script type="application/json" id="data">REPORT_DATA</script>
+<script>
+'use strict';
+const report = JSON.parse(document.getElementById('data').textContent);
+const el = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const hex = value => '0x'+value.toString(16).padStart(8, '0');
+const signed = value => (value > 0 ? '+' : '')+value;
+const range = (lo, hi, sign=false) => lo === hi ? (sign ? signed(lo) : String(lo)) :
+  (sign ? signed(lo)+'…'+signed(hi) : lo+'–'+hi);
+let page = 0;
+function options(id, values) {
+  el(id).innerHTML = '<option value="">All</option>'+values.map(v => `<option>${esc(v)}</option>`).join('');
+}
+options('symbol', [...new Set(report.groups.map(g => g.symbol))].sort());
+options('phase', [...new Set(report.groups.map(g => g.phase))]);
+if (report.groups.length) el('symbol').value = report.groups[0].symbol;
+el('summary').textContent = `${report.board}, input ${report.sample}: ${report.completed_batches}/${report.planned_batches} checkpointed runs; ${report.groups.length} matched pairing groups, ${report.intervals.length} measured intervals. Selection: ${report.selection}.`;
+el('model').textContent = `Model: ${report.model.cpu}, ${report.model.ws} flash wait states. Estimated cells show point estimate [low–high]. Actual cells show min–max and sample count, with median and run IDs on hover.`;
+el('provenance').textContent = JSON.stringify({hardware_elf_sha256: report.hardware_elf_sha256,
+  model_elf_sha256: report.model_elf_sha256, ...report.provenance}, null, 2);
+function filtered() {
+  return report.groups.filter(g => (!el('symbol').value || g.symbol === el('symbol').value) &&
+    (!el('phase').value || g.phase === el('phase').value));
+}
+function visible() {
+  const columns = Math.max(1, Math.min(16, Number(el('columns').value)||6));
+  const groups = filtered();
+  page = Math.max(0, Math.min(page, Math.ceil(groups.length/columns)-1));
+  el('page').textContent = `${groups.length ? page*columns+1 : 0}–${Math.min(groups.length, (page+1)*columns)} of ${groups.length} pairings`;
+  return groups.slice(page*columns, (page+1)*columns);
+}
+function jump() {
+  const positions = visible().flatMap(g => g.intervals.map(i => i.start_index));
+  el('row').value = positions.length ? Math.max(0, Math.min(...positions)-3) : 0;
+}
+function draw() {
+  const groups = visible(), count = Math.max(20, Math.min(1000, Number(el('rowcount').value)||250));
+  const start = Math.max(0, Math.min(report.rows.length-1, Number(el('row').value)||0));
+  const stop = Math.min(report.rows.length, start+count);
+  el('row').value = start;
+  el('rowpage').textContent = `Rows ${start}–${stop-1} of ${report.rows.length}`;
+  const spans = groups.map(group => {
+    const cells = new Map();
+    for (const interval of group.intervals) {
+      const a = Math.max(start, interval.start_index), b = Math.min(stop, interval.end_index);
+      if (a >= b) continue;
+      cells.set(a, {...interval, span: b-a});
+      for (let row = a+1; row < b; row++) cells.set(row, null);
+    }
+    return cells;
+  });
+  let output = '<thead><tr><th class="dis" rowspan="2">Execution # · device / QEMU PC · disassembly</th><th rowspan="2">Instruction<br>estimate</th>';
+  for (const group of groups) {
+    output += `<th class="pairhead" colspan="3" title="Runs ${esc(group.batches.join(', '))}">${esc(group.label)}<span class="sub">${esc(group.phase)} · ${group.batches.length} completed repeats</span></th>`;
+  }
+  output += '</tr><tr>'+groups.map(() => '<th>Estimated</th><th>Actual</th><th>Actual − est.</th>').join('')+'</tr></thead><tbody>';
+  for (let index = start; index < stop; index++) {
+    const row = report.rows[index];
+    const asm = row.device_disassembly || row.disassembly.replace(/^0x[0-9a-f]+:\s*/, '');
+    const label = row.device_pc === null ? `QEMU-only ${hex(row.pc)}` : `${hex(row.device_pc)} ${row.device_label} [Q ${hex(row.pc)}]`;
+    output += `<tr><td class="dis asm" title="QEMU: ${esc(row.disassembly)}"><span class="dim">#${index} </span>${esc(label)}<br>${esc(asm)}</td><td class="per">${row.estimated}</td>`;
+    for (const cells of spans) {
+      if (cells.has(index) && cells.get(index) === null) continue;
+      const cell = cells.get(index);
+      if (!cell) { output += '<td class="empty">·</td><td class="empty">·</td><td class="empty">·</td>'; continue; }
+      const tooltip = `Occurrence ${cell.occurrence}; rows [${cell.start_index}, ${cell.end_index}); actual values ${cell.actual_values.join(', ')}; median ${cell.actual_median}; batches ${cell.batches.join(', ')}`;
+      const attr = `rowspan="${cell.span}" title="${esc(tooltip)}"`;
+      output += `<td class="range" ${attr}>${cell.estimated}<span class="sub">[${cell.low}–${cell.high}]</span><span class="sub">#${cell.start_index} → #${cell.end_index}</span></td>`;
+      const outside = cell.actual_min < cell.low || cell.actual_max > cell.high;
+      output += `<td class="range actual${outside ? ' bad' : ''}" ${attr}>${range(cell.actual_min, cell.actual_max)}<span class="sub">n=${cell.n}</span></td>`;
+      output += `<td class="range" ${attr}>${range(cell.actual_min-cell.estimated, cell.actual_max-cell.estimated, true)}</td>`;
+    }
+    output += '</tr>';
+  }
+  el('listing').innerHTML = output+'</tbody>';
+}
+for (const id of ['symbol', 'phase', 'columns']) el(id).onchange = () => { page=0; jump(); draw(); };
+for (const id of ['row', 'rowcount']) el(id).onchange = draw;
+el('previous').onclick = () => { page--; jump(); draw(); };
+el('next').onclick = () => { page++; jump(); draw(); };
+el('up').onclick = () => { el('row').value = Math.max(0, Number(el('row').value)-Number(el('rowcount').value)); draw(); };
+el('down').onclick = () => { el('row').value = Number(el('row').value)+Number(el('rowcount').value); draw(); };
+el('jump').onclick = () => { jump(); draw(); };
+const controls = report.controls.map(c => c.cycles);
+el('controlsummary').textContent = controls.length ? `${controls.length} marker-only controls: ${Math.min(...controls)}–${Math.max(...controls)} cycles` : 'No validated controls';
+el('controls').innerHTML = '<table><tr><th>Batch</th><th>Cycles</th><th>Δ from first control</th></tr>'+report.controls.map(c => `<tr><td>${c.batch}</td><td>${c.cycles}</td><td>${signed(c.cycles-controls[0])}</td></tr>`).join('')+'</table>';
+el('diagnosticsummary').textContent = `${report.diagnostics.length} diagnostics: unmapped, mismatched, or unobserved intervals (no invented values)`;
+el('diagnostics').innerHTML = '<tr><th>Batch / raw log</th><th>Pass / pairing</th><th>Reason</th></tr>'+report.diagnostics.map(d => `<tr><td>${d.batch}<br><code>gdb/${String(d.batch).padStart(6,'0')}.log</code></td><td>${esc(d.phase)}<br>${esc(d.pair || '')}</td><td>${esc(d.error)}</td></tr>`).join('');
+jump(); draw();
+</script>
+</html>

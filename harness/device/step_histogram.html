@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instruction histograms versus model</title>
+<style>
+:root{color-scheme:light dark;font:14px system-ui,sans-serif}body{margin:1.5rem}p{max-width:115ch}
+.warn{border-left:4px solid #b88721;padding-left:.8rem}.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+input,select{font:inherit;padding:.25rem}.scroll{overflow:auto;max-height:78vh;border:1px solid #888}
+table{border-spacing:0;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.4rem .5rem;border-bottom:1px solid #8885;border-right:1px solid #8883;vertical-align:top;text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:Canvas;z-index:2}.left{text-align:left}.label{white-space:normal;min-width:90px;max-width:500px;font:12px ui-monospace,monospace}
+.hist{min-width:220px;max-width:380px;white-space:normal}.bin{display:inline-block;margin:1px 3px;padding:1px 3px;border-bottom:3px solid #458c8b;font:12px ui-monospace,monospace}
+small{display:block;opacity:.7}.hardware{background:#39805222}.different{background:#bc852422}
+</style>
+<h1 id="heading">Instruction histograms versus the model</h1><p id="summary"></p>
+<p id="load-status" class="warn" role="alert">Report data has not loaded. Open the generated <code>index.html</code> in a browser with JavaScript enabled, not the source <code>step_histogram.html</code> template.</p>
+<p class="warn"><b id="correction">Hardware − 11 is an assumed correction, not calibrated execution timing.</b> No global scaling is applied. The model is a proxy, not a calibration; the table exposes per-mnemonic fast/slow modes and band differences.</p>
+<p>Histograms count each dynamic visit once, using its median across matching runs; observed ranges include all repeats. Width suffixes <code>.w/.n</code> are merged, but precision and condition suffixes remain distinct. IT predicate outcomes are unknown. Sparse observations do not establish a complete architectural timing range.</p>
+<p><b>Base</b> excludes added model memory/fetch penalties; <b>replay</b> includes them. Model point/band ranges are envelopes across the selected visits. Below/above counts compare each visit with <em>its own</em> model band, not that envelope. Mode share is the share of each modal value when tied.</p>
+<p><a href="histograms.md">Full Markdown tables</a> · <a href="histograms.csv">CSV: all splits</a> · <a href="histograms.json">JSON</a></p>
+<div class="controls">
+<label>Group <select id="view" disabled><option value="mnemonic">Mnemonic</option><option value="variant">Operands / branch outcome / IT</option><option value="memory">Model memory penalty</option><option value="site">Static instruction site</option></select></label>
+<label>Find <input id="find" placeholder="pop, vdiv, IntSqrtNorm…" disabled></label>
+<label>Sort <select id="sort" disabled><option value="name">Name</option><option value="visits">Visit count</option><option value="difference">Absolute median difference from base</option><option value="outside">Fraction outside base band</option></select></label><span id="count"></span></div>
+<div class="scroll"><table><thead><tr><th class="left">Mnemonic / group</th><th>Visits<br><small>static sites</small></th><th>Mode<br><small>share each</small></th><th>Observed<br>range</th><th class="left">Corrected histogram<br><small>cycles : visits</small></th><th>Base point<br>[band]</th><th>Model memory<br><small>cycles : visits</small></th><th>Replay point<br>[band]</th><th>Below / above<br>base band</th><th>Below / above<br>replay band</th><th>Median Δ<br>from base</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script type="application/json" id="data">REPORT_DATA</script>
+<script>
+'use strict';
+(()=>{
+const el=id=>document.getElementById(id);
+let report;
+try { report=JSON.parse(el('data').textContent); }
+catch {
+ el('load-status').textContent='No embedded report data. step_histogram.html is a source template. Generate a report with step_histogram.py and open the output directory’s index.html instead.';
+ return;
+}
+el('correction').textContent=report.subtract===0?'Raw step cycles: no subtraction. These are not calibrated uninterrupted timings.':`Hardware − ${report.subtract} is an assumed correction, not calibrated execution timing.`;
+el('heading').textContent=`${report.board||''} instruction histograms versus the ${report.model?.cpu||''} model`;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>Number.isInteger(x)?String(x):x.toFixed(1),span=a=>!a?'—':a[0]===a[1]?fmt(a[0]):fmt(a[0])+'–'+fmt(a[1]);
+const pct=x=>(100*x).toFixed(1)+'%',bins=hist=>hist.map(b=>`${fmt(b.cycles)}:${b.visits}`).join(', ');
+const model=m=>m.visits?`${span(m.point_range)}<br>[${span(m.band)}]`:'—';
+el('summary').textContent=`${report.visits} dynamic visits; ${report.modeled_visits} with model costs; ${report.groups.mnemonic.length} mnemonics. Runs ${report.runs.join(', ')}; all repeat deltas identical: ${report.repeat_deltas_identical}. Subtraction: ${fmt(report.subtract)} cycles/step.`;
+function draw(){
+ const find=el('find').value.toLowerCase(),view=el('view').value,sort=el('sort').value;
+ const groups=report.groups[view].filter(g=>g.label.toLowerCase().includes(find));
+ const value=g=>sort==='visits'?g.visits:sort==='difference'?Math.abs(g.base.median_difference||0):sort==='outside'?(g.base.below+g.base.above)/Math.max(1,g.base.visits):0;
+ groups.sort((a,b)=>value(b)-value(a)||a.label.localeCompare(b.label));
+ el('count').textContent=`${groups.length} groups`;
+ el('rows').innerHTML=groups.map(g=>{
+  const base=g.base,replay=g.replay,n=base.visits;
+  const outside=(base.below+base.above)/Math.max(1,n);
+  const histogram=g.histogram.map(b=>`<span class="bin" title="${pct(b.visits/g.visits)} of visits">${fmt(b.cycles)}:${b.visits}</span>`).join('');
+  return `<tr><td class="left label">${esc(g.label)}</td><td>${g.visits}<small>${g.sites} sites${g.visits<5?'; sparse':''}</small></td><td class="hardware">${g.modes.map(fmt).join(', ')}<small>${pct(g.mode_share)}</small></td><td class="hardware">${span(g.range)}</td><td class="left hist hardware">${histogram}</td><td>${model(base)}</td><td title="${esc(bins(g.memory))}">${g.memory.length?span([g.memory[0].cycles,g.memory.at(-1).cycles]):'—'}<small>${g.memory.length>1?'see memory split':bins(g.memory)}</small></td><td>${model(replay)}</td><td class="${outside>.5?'different':''}">${n?base.below+' / '+base.above:'—'}<small>of ${n} matched</small></td><td>${replay.visits?replay.below+' / '+replay.above:'—'}<small>of ${replay.visits} matched</small></td><td>${base.median_difference===null?'—':fmt(base.median_difference)}</td></tr>`;
+ }).join('');
+}
+for(const id of ['view','sort'])el(id).onchange=draw;el('find').oninput=draw;draw();
+for(const id of ['view','sort','find'])el(id).disabled=false;
+el('load-status').hidden=true;
+})();
+</script></html>

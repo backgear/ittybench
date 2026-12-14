@@ -1,0 +1,95 @@
+{
+  "sample": 129,
+  "board": "f446",
+  "group": "index-accelerate-cap",
+  "group_sample": 1,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134218572,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134218576,
+      "kind": "hbreak"
+    },
+    {
+      "name": "entry",
+      "pc": 536870916,
+      "kind": "break"
+    },
+    {
+      "name": "float",
+      "pc": 536871094,
+      "kind": "break"
+    },
+    {
+      "name": "ramp",
+      "pc": 536871166,
+      "kind": "break"
+    },
+    {
+      "name": "return",
+      "pc": 536871802,
+      "kind": "break"
+    }
+  ],
+  "functions": [
+    "entry=SynchroRefreshTimerIsr",
+    "float=SynchroRefreshTimerIsr+0xb2",
+    "ramp=SynchroRefreshTimerIsr+0xfa",
+    "return=SynchroRefreshTimerIsr+0x376"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "values": {
+        "speed": 1.0
+      }
+    },
+    {
+      "name": "entry",
+      "cycles": 19,
+      "values": {
+        "speed": 1.0
+      }
+    },
+    {
+      "name": "float",
+      "cycles": 342,
+      "values": {
+        "speed": 1.0
+      }
+    },
+    {
+      "name": "ramp",
+      "cycles": 405,
+      "values": {
+        "speed": 1.0
+      }
+    },
+    {
+      "name": "return",
+      "cycles": 546,
+      "values": {
+        "speed": 2.0
+      }
+    },
+    {
+      "name": "mark_end",
+      "cycles": 564,
+      "values": {
+        "speed": 2.0
+      }
+    }
+  ]
+}

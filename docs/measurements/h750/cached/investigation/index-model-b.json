@@ -1,0 +1,40 @@
+{
+  "sample": 129,
+  "functions": [
+    "motion_end=SynchroRefreshTimerIsr+0x18e",
+    "tail=SynchroRefreshTimerIsr+0x34e",
+    "return=SynchroRefreshTimerIsr+0x36e"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "motion_end",
+      "cycles": 397,
+      "cycles_lo": 311,
+      "cycles_hi": 571
+    },
+    {
+      "name": "tail",
+      "cycles": 421,
+      "cycles_lo": 332,
+      "cycles_hi": 598
+    },
+    {
+      "name": "return",
+      "cycles": 443,
+      "cycles_lo": 350,
+      "cycles_hi": 629
+    },
+    {
+      "name": "mark_end",
+      "cycles": 463,
+      "cycles_lo": 368,
+      "cycles_hi": 651
+    }
+  ]
+}

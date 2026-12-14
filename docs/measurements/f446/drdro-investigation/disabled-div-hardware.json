@@ -1,0 +1,149 @@
+{
+  "sample": 0,
+  "board": "f446",
+  "group": "disabled",
+  "group_sample": 0,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134218572,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134218576,
+      "kind": "hbreak"
+    },
+    {
+      "name": "div",
+      "pc": 536871040,
+      "kind": "break"
+    },
+    {
+      "name": "after_div",
+      "pc": 536871044,
+      "kind": "break"
+    },
+    {
+      "name": "motion",
+      "pc": 536871082,
+      "kind": "break"
+    },
+    {
+      "name": "return",
+      "pc": 536871802,
+      "kind": "break"
+    }
+  ],
+  "functions": [
+    "div=SynchroRefreshTimerIsr+0x7c",
+    "after_div=SynchroRefreshTimerIsr+0x80",
+    "motion=SynchroRefreshTimerIsr+0xa6",
+    "return=SynchroRefreshTimerIsr+0x376"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "values": {
+        "n": 536871880.0,
+        "d": 0.0
+      }
+    },
+    {
+      "name": "div",
+      "cycles": 127,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "after_div",
+      "cycles": 133,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "div",
+      "cycles": 202,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "after_div",
+      "cycles": 208,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "div",
+      "cycles": 277,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "after_div",
+      "cycles": 283,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "div",
+      "cycles": 352,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "after_div",
+      "cycles": 358,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "motion",
+      "cycles": 384,
+      "values": {
+        "n": 0.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "return",
+      "cycles": 430,
+      "values": {
+        "n": 536871876.0,
+        "d": 3.0
+      }
+    },
+    {
+      "name": "mark_end",
+      "cycles": 448,
+      "values": {
+        "n": 64.0,
+        "d": 0.0
+      }
+    }
+  ]
+}

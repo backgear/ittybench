@@ -1,0 +1,1631 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append",
+    "Append+0x24c",
+    "__cmpdf2",
+    "__cmpdf2+0x52"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 934
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 965
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 1052
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 1083
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 1170
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 1201
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 1256
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 1287
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 1332
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 1363
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 1437
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 1468
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 1515
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 1546
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 2252
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 2283
+    },
+    {
+      "name": "Append",
+      "cycles": 2322
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 2360
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 2391
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 2474
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 2505
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 2652
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 2683
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 2770
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 2801
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 2888
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 2919
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 2974
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 3005
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 3050
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 3081
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 4977
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5008
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5056
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5087
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5141
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5172
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5225
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5256
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5311
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5506
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5537
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5624
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5655
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5742
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5773
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5828
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5859
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 5904
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 5935
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 5976
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 6041
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 6072
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 6130
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 6161
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 6320
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 6351
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 6458
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 6489
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 6711
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 6913
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 6944
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 6996
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 7027
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 7821
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 7852
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 8561
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 8592
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 9916
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 9947
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 9991
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 10022
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 10353
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 10384
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 10436
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 10467
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 11261
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 11292
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 12000
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 12031
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 13321
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 13352
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 13404
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 13435
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 14229
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 14260
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 14969
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 15000
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 16389
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 16420
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 16474
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 16505
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 16553
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 16584
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 16962
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 17164
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 17195
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 17247
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 17278
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 18072
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 18103
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 18812
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 18843
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 20304
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 20335
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 21953
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 21984
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 23826
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 23857
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 25173
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 25204
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 25355
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 25386
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 27114
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 27145
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 27348
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 27379
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 28777
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 28808
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 28857
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 28888
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 28942
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 28973
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 29019
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 29050
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 29311
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 29342
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 29493
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 29524
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 31253
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 31284
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 31483
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 31514
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 32904
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 32935
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 32984
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 33015
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 33069
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 33100
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 33146
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 33177
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 33438
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 33469
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 33620
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 33651
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 35370
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 35401
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 35600
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 35631
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 37021
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 37052
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 37101
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 37132
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 37186
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 37217
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 37263
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 37294
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 37555
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 37586
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 37737
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 37768
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 39491
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 39522
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 39582
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 39613
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 39942
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 39973
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 40025
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 40056
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 40850
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 40881
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 41589
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 41620
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 42911
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 42942
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 42994
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 43025
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 43819
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 43850
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 44559
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 44590
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 46098
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 46129
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 47035
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 47066
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 47119
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 47150
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 47214
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 47245
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 48038
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 48069
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 48778
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 48809
+    },
+    {
+      "name": "Append",
+      "cycles": 49910
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 49948
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 49979
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 50062
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 50093
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 50240
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 50271
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 50358
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 50389
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 50476
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 50507
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 50562
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 50593
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 50638
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 50669
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 52404
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 52478
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 52509
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 52562
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 52593
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 52650
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 52681
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 52856
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 52887
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 52974
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 53005
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 53092
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 53123
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 53178
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 53209
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 53254
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 53285
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53326
+    },
+    {
+      "name": "Append",
+      "cycles": 53444
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 53482
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53531
+    },
+    {
+      "name": "Append",
+      "cycles": 53565
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 53603
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 53634
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 53717
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 53748
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 53895
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 53926
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 54013
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 54044
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 54131
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 54162
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 54217
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 54248
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 54293
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 54324
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 56269
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 56300
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 56354
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 56427
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 56458
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 56515
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 56546
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 56721
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 56752
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 56839
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 56870
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 56957
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 56988
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57043
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57074
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57119
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57150
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 57191
+    },
+    {
+      "name": "Append",
+      "cycles": 57240
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57278
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57309
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57392
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57423
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57570
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57601
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57688
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57719
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57806
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57837
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57892
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57923
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 57968
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 57999
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 58947
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59021
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59094
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59125
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59182
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59213
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59388
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59419
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59506
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59537
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59624
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59655
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59710
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59741
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59786
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59817
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 59858
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 59964
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 59995
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 60048
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 60079
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 60150
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 60181
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 60974
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 61005
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 61715
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 61746
+    },
+    {
+      "name": "Append",
+      "cycles": 62846
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 62884
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 62915
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 62998
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 63029
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 63176
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 63207
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 63294
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 63325
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 63412
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 63443
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 63498
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 63529
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 63574
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 63605
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 65347
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 65421
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 65452
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 65500
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 65574
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 65605
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 65658
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 65689
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 65744
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 65775
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 65950
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 65981
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66068
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 66099
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66186
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 66217
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66272
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 66303
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66348
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 66379
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66420
+    },
+    {
+      "name": "Append",
+      "cycles": 66538
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66576
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66625
+    },
+    {
+      "name": "Append",
+      "cycles": 66659
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66697
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 66728
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66811
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 66842
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 66989
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 67020
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 67107
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 67138
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 67225
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 67256
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 67311
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 67342
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 67387
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 67418
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 69416
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 69447
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 69495
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 69526
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 69580
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 69611
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 69664
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 69695
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 69738
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 69769
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 69819
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 69850
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 70276
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 70307
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 70368
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 70399
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 72263
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 72294
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 72340
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 72371
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 73253
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 73284
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 73330
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 73361
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 75474
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 75505
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 75592
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 75623
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 75710
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 75741
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 75796
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 75827
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 75872
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 75903
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 76109
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 76140
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 76227
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 76258
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 76345
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 76376
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 76431
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 76462
+    },
+    {
+      "name": "__cmpdf2",
+      "cycles": 76507
+    },
+    {
+      "name": "__cmpdf2+0x52",
+      "cycles": 76538
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 76579
+    },
+    {
+      "name": "mark_end",
+      "cycles": 77458
+    }
+  ]
+}

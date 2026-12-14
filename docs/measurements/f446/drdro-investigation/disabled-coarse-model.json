@@ -1,0 +1,65 @@
+{
+  "sample": 0,
+  "functions": [
+    "entry=SynchroRefreshTimerIsr",
+    "encoders=SynchroRefreshTimerIsr+0x38",
+    "motion=SynchroRefreshTimerIsr+0xa6",
+    "return=SynchroRefreshTimerIsr+0x376"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "entry",
+      "cycles": 13,
+      "cycles_lo": 11,
+      "cycles_hi": 15
+    },
+    {
+      "name": "encoders",
+      "cycles": 59,
+      "cycles_lo": 57,
+      "cycles_hi": 68
+    },
+    {
+      "name": "encoders",
+      "cycles": 132,
+      "cycles_lo": 124,
+      "cycles_hi": 163
+    },
+    {
+      "name": "encoders",
+      "cycles": 205,
+      "cycles_lo": 191,
+      "cycles_hi": 258
+    },
+    {
+      "name": "encoders",
+      "cycles": 278,
+      "cycles_lo": 258,
+      "cycles_hi": 353
+    },
+    {
+      "name": "motion",
+      "cycles": 349,
+      "cycles_lo": 324,
+      "cycles_hi": 445
+    },
+    {
+      "name": "return",
+      "cycles": 398,
+      "cycles_lo": 367,
+      "cycles_hi": 507
+    },
+    {
+      "name": "mark_end",
+      "cycles": 417,
+      "cycles_lo": 384,
+      "cycles_hi": 528
+    }
+  ]
+}

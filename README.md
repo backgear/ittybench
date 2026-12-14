@@ -4,16 +4,13 @@ ittybench shows where bare-metal code spends its instructions and modeled
 cycles. It runs marked regions under QEMU, counts their executed instructions,
 and produces cycle estimates and interactive instruction-level flamegraphs.
 
-## Supported targets
-
-* **Cortex-M3**, using QEMU's `mps2-an385` machine (soft float, models for F103
-  and L152 flash latency)
-* **Cortex-M4F**, using QEMU's `mps2-an386` machine (hard float, model for F411)
-* **Cortex-M7** (also `mps2-an386`, but I haven't compared with hardware yet)
-
+The default target is **Cortex-M3**, using QEMU's `mps2-an385` machine.
+Optional **Cortex-M4F** and **Cortex-M7** builds run on `mps2-an386` and
+`mps2-an500`, with approximate STM32F411 and STM32H723 cost/cache profiles.
 This is not a general CPU timing simulator or an STM32 peripheral emulator.
 The trace records execution; a separate model assigns costs. See
-[`harness/TIMING.md`](harness/TIMING.md) for assumptions and limitations.
+[`docs/cycle_model_comparison.md`](docs/cycle_model_comparison.md)
+for assumptions and limitations.
 
 ## Run the before/after examples
 
@@ -25,8 +22,8 @@ The [`servo-isr` example](examples/servo-isr/) plans the same 256 deterministic
 - [`after/`](examples/servo-isr/after/): optimized planner with Newton/root helpers.
 
 Both run untimed finite-value, continuity, and jerk audits. Only the call to
-prepare a trajectory is counted, and the goal isn't to _test_ this so much as
-_bench_ it.  You should still have tests :)
+prepare a trajectory is counted. These are simulated planner experiments, not
+bench-validated motion-control firmware or physical safety tests.
 
 You need:
 
@@ -41,8 +38,7 @@ You need:
 Put the Arm GNU toolchain on `PATH`, or point `QB_TOOLCHAIN` at its `bin`
 directory. No PlatformIO installation or parent checkout is required. The
 extracted examples were checked with GCC Arm 7.2.1, `-Os`, no LTO; compiler
-versions change generated code and counts (but should not affect our ability to
-extract stacks -- we don't need frame pointers).
+versions change generated code and counts.
 
 ```sh
 # Optional if the toolchain is already on PATH:
@@ -64,7 +60,10 @@ before example takes longer because it executes the unoptimized solver.
 PC traces can consume hundreds of megabytes; delete `build/` to remove outputs.
 Pass an output directory to either example's `run.sh` to keep another run.
 
-There is a timeout set by `QB_TIMEOUT` that defaults to 900 seconds.
+M3 examples default to **one modeled flash wait state**; F411 and H723 profiles
+default to three. `QB_WS=0..7` changes the model, not actual flash registers. `QB_TIMEOUT` controls the
+QEMU timeout (900 seconds by default); `QB_QEMU` selects its executable.
+Existing `QB_*` names are retained from the extracted harness.
 
 ## Run the drDRO ISR on three cores
 
@@ -79,6 +78,134 @@ No firmware checkout or PlatformIO build is required.
 
 It includes a frozen firmware snapshot; set `DRDRO_ROOT` to test a live checkout.
 See its README for the measured scenarios, output paths, and timing limitations.
+
+## Compare g2's DDA and quintic Bezier on M3 and M7
+
+These examples use g2's default `-Os` and Motate C++ flags, audit the results,
+record wall time, and generate flamegraphs. Their QEMU runners need no PlatformIO.
+
+- [`g2-dda`](examples/g2-dda/): compare the unrolled DDA ISR with its commented
+  loop, using six mock step/dir motors and an SRAM ISR.
+- [`g2-bezier`](examples/g2-bezier/): measure quintic forward-difference
+  initialization and stepping, preserving the source's double literals.
+- [`g2-bezier-variants`](examples/g2-bezier-variants/): compare the original
+  initializer with shared-double and float-only velocity-difference formulas.
+  Disassembly checks verify runtime FP work; extended QEMU audits check precision.
+- [`g2-planner`](examples/g2-planner/): run the whole planner (queueing, back-
+  and forward planning, segment execution) over a square and a serpentine, with
+  and without the junction-cache fix and the deceleration-hint guard.
+
+```sh
+G2_ROOT=~/g2 ./examples/g2-dda/run.sh
+G2_ROOT=~/g2 ./examples/g2-bezier/run.sh
+G2_ROOT=~/g2 ./examples/g2-bezier-variants/run.sh
+G2_ROOT=~/g2 ./examples/g2-planner/run.sh     # also writes build/g2-planner/compare.md
+# Open build/g2-{dda,bezier}/{m3,m7}/flamegraph.html
+# Or build/g2-bezier-variants/{m3,m7}/{original,shared-double,shared-float}/flamegraph.html
+```
+
+See each example README for its mock boundaries and precision checks. Modeled
+costs, including `g2-planner`'s, are not complete firmware latency or calibrated SAMS70 hardware timings.
+
+## Exercise Marlin planning and stepping on M3 and M7
+
+[`examples/marlin`](examples/marlin/) runs native lookahead, acceleration-profile
+calculation, Bresenham pulse generation, block scheduling, and ARM fixed-point
+Bézier evaluation from a live Marlin checkout. It follows the unified STM32 HAL's
+`-Os` settings and builds both conventional and S-curve acceleration.
+
+```sh
+MARLIN_ROOT=~/marlin ./examples/marlin/run.sh
+# Open build/marlin/comparison.md
+# Flamegraphs: build/marlin/{m3,m7}/{trapezoid,s-curve}/flamegraph.html
+```
+
+Marlin and g2-planner now use the same square/rounded-serpentine generators in
+[`workloads/`](workloads/). The Marlin serpentine test streams all 55 moves and
+checks every quantized block endpoint. Its adapter supplies prepared junction
+limits; GPIO, pulse delays, and endstops are stubbed. These are modeled kernel
+costs, not full firmware latency or directly comparable whole-planner results.
+
+## Exercise Klipper's motion pipeline on M3 and M7
+
+The [`klipper` example](examples/klipper/) uses a live checkout to run Python
+look-ahead, port its host C step-generation/compression helpers to Arm, and replay
+the resulting commands through the real MCU scheduler and stepper code. It
+checks square, serpentine, and short XYZ paths, with traditional pulses and
+optimized both-edge stepping.
+
+```sh
+KLIPPER_ROOT=~/klipper ./examples/klipper/run.sh   # M3 and M7
+# Open build/klipper/{m3,m7}/{host,full,both-edge}/flamegraph.html
+# Summary: build/klipper/compare.md
+```
+
+Klipper normally runs planning and step generation on its Linux host, **not**
+on the MCU. Only the C helpers are cycle-counted on Arm; Python planning is
+untimed fixture preparation. Builds retain Klipper's `-O2`, LTO, and software
+floating point even on M7. See the example README for compiler flags, audits,
+board shims, and the limits of the timing model.
+
+## Validate estimates on the L152
+
+The servo and drDRO fixtures are also PlatformIO projects. The on-device runner uploads
+it through ST-LINK and reads DWT cycle samples and audit results from RAM; no new
+wire protocol is needed. See [the runner instructions](harness/device/README.md).
+M3 is hardware-tested at **32 MHz from HSI/PLL**. The connected F446 runs at
+**100 MHz from HSI/PLL**, compared with the F411-style M4F model; it is not F411
+hardware validation. Historical H750 measurements are also retained below; they are not H723 validation.
+
+Per-project records show actual, estimated, and estimated upper cycles:
+[`servo-isr/TIMINGS.md`](examples/servo-isr/TIMINGS.md) and
+[`drdro-isr/TIMINGS.md`](examples/drdro-isr/TIMINGS.md). Regenerate them by driving
+ST-LINK/GDB with `./harness/device/validate.sh l152` or `./harness/device/validate.sh f446`.
+This standalone shell/Python command needs no pi harness or model API.
+
+The table below uses matching `-Os` builds. The first comparison was invalid
+because PlatformIO stripped the hardware optimization flag; these corrected
+measurements supersede it. The runner now records and checks the compiler's optimization flag.
+
+These retained measurements use the earlier model revision recorded in their
+manifests, not necessarily the current defaults. In particular, the current M3
+model separates SRAM instruction fetches from flash prefetch.
+
+<!-- device-timings:start -->
+| Region | Measured mean cycles | Model mean (mean low–high) | Full band width | Mean inside band | Δ from model mean |
+|---|---:|---:|---:|---:|---:|
+| servo before | 496,562.8 | 500,024.2 (439,746.7–529,115.6) | 17.87% | yes | -0.69% |
+| servo after | 75,027.9 | 75,882.4 (65,282.9–81,332.8) | 21.15% | yes | -1.13% |
+| drDRO disabled | 405.0 | 305.0 (266.0–408.0) | 46.56% | yes | +32.79% |
+| drDRO fractional-sync | 885.2 | 802.9 (667.9–948.6) | 34.95% | yes | +10.25% |
+| drDRO index-accelerate-cap | 1,702.0 | 1,654.2 (1,349.0–1,873.6) | 31.71% | yes | +2.89% |
+| drDRO negative-jog | 1,473.5 | 1,413.1 (1,157.4–1,617.0) | 32.52% | yes | +4.28% |
+| drDRO jog-stop | 1,356.8 | 1,285.9 (1,053.4–1,480.0) | 33.17% | yes | +5.51% |
+<!-- device-timings:end -->
+
+Band width is `(mean high − mean low) / model mean`; Δ is
+`(measured mean − model mean) / model mean`, both as percentages. These are
+**model bands, not statistical confidence bounds**. Being inside a wide band
+is not the same as predicting the mean within 1%. The
+[measurement record](docs/measurements/l152/) includes observed min/max,
+per-input band coverage, raw samples, provenance and comparison formulas.
+All fixture audits passed. Code runs from flash except the drDRO ISR in SRAM;
+markers are not overhead-subtracted. The model has not been fitted to these data.
+[Breakpoint tracing of servo after](docs/measurements/l152/after-diagnosis.md)
+finds opposite errors in the copy loop and trajectory appends; their cancellation
+makes the aggregate error look smaller than some of the component errors.
+
+Point estimates aim to err slightly high for highly variable instruction costs.
+That is not a one-sided guarantee. **We do not model the load/store bus**:
+`memcpy` and other copy loops may be underestimated, even by the estimated upper
+bound. Arithmetic overestimates can cancel memory underestimates in a total.
+See [the shared timing policy](harness/TIMING.md#intent-and-limits-shared-by-all-profiles).
+
+We measure whole marked workloads with their real instruction ordering, not
+loops hammering one instruction to benchmark an isolated instruction cost.
+Dependencies, branches, fetches and contention contribute as the instructions
+are interleaved in these examples. We need not model every pipeline mechanism
+to obtain useful, modestly conservative estimates. A 1% accuracy check is a
+diagnostic, not a reason to remove a safe overestimate. A pass does not guarantee it
+for unmeasured code or different memory/clock configurations.
 
 ## Read a flamegraph
 
@@ -146,33 +273,43 @@ needs the toolchain on `PATH` when invoked directly. The text runner,
 `harness/run.sh ELF PREFIX`, remains useful for checking the plugin; set
 `KEEP_LOG=1` to retain its much larger log.
 
+For M7, retain **both** `PC_TRACE` and `PC_TRACE.divs`. The sidecar records
+32-bit `(pc, numerator, divisor)` triples for division instructions, including
+outside marked regions. Replay finds it automatically, or accepts
+`--division-trace FILE`. Without operands, old PC traces still work but use
+fallback division costs and report `division_mode: fallback`; they do not
+reproduce operand-aware collection totals. `division_mode: operands` reports
+availability, not complete calibration coverage: unmeasured buckets still use
+the fallback. Instruction logs expose each bucket and whether it was measured.
+A truncated or mismatched sidecar is an error. The M7 text runner also collects operands and checks its text-PC
+replay against plugin aggregation. Recollect old `.model`/`.regions` files;
+the binary transport version changed with the new M7 model.
+
 ## Replay performance
 
-Replay predecodes instruction metadata and cost tables once, accumulates
-instruction self costs in one call tree per explicitly counted group, and
-memoizes finalized inclusive totals. The saved servo-planner trace measured
-**240.42 s before → 69.83 s after** these changes, with exactly matching JSON
-and flamegraph trees. See [the measurement record](docs/replay-performance.md)
-for the command, machine, memory use, and retained baseline artifacts.
+The fast runner aggregates totals inside QEMU rather than writing text traces.
+Detailed replay streams compact PCs through predecoded instruction metadata;
+flamegraphs share group trees and total their leaves once. See
+[how collection and replay stay fast](docs/replay-performance.md) for the
+implementation tricks and their tradeoffs.
 
 ## What the cycle model does not promise
 
 QEMU does not supply hardware instruction timings. Each model assigns an
 instruction cost range and a point estimate, accounting for observed branch
-flow, preceding load/store instructions, IT blocks, and modeled flash fetches.
+flow, preceding load/store instructions (M3/M4), decoded load-address
+hazards and observed divider operands (M7), IT blocks, and modeled flash fetches.
 The M3 profile assumes 64-bit flash lines and a two-line prefetch buffer;
-the F411 and H723 cache assumptions are documented in `harness/TIMING.md`. Costs are not
-calibrated guarantees or WCET bounds; division operands, bus contention,
-interrupts, and many memory-system effects are not captured.
+the F411 and H723 cache assumptions are linked from the
+[cycle-model comparison](docs/cycle_model_comparison.md). These estimates guide
+comparisons, not guaranteed upper limits. See
+[using estimates for ISR budgets](docs/using_estimates.md) for relative changes,
+the goal of slightly high estimates, and hardware checks.
 
-Anecdotally, the estimation quality on the F103 for math-heavy examples (like
-the two above) is quite good, about 1%.
-
-The main thing to watch out for is that unknown instruction mnemonics currently
-receive a generic fallback cost.  F411 and H723 profiles give known FP
-operations explicit costs, but do not model dependencies, overlap, or the
-complete instruction set. Their cache and memory rules are simplified
-approximations and just spot-checked.  There are probably omissions.
+Unknown instruction mnemonics currently receive a generic fallback cost.
+F411 and H723 profiles give known FP operations explicit costs, but do not
+model dependencies, overlap, or the complete instruction set. Their cache and
+memory rules are simplified approximations, not validated hardware models.
 
 `harness/selfcheck.c` provides divide and flash-line probes. The QEMU path is
 covered by tests. Its optional hardware DWT path has not been rerun as part
@@ -182,7 +319,7 @@ cycle estimates to make real-time decisions.
 ## Tests and layout
 
 ```sh
-uvx pytest
+python3 -m unittest discover -s tests -v
 ```
 
 Integration tests skip when optional QEMU/toolchain dependencies are absent.

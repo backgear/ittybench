@@ -1,0 +1,47 @@
+{
+  "sample": 1,
+  "functions": [
+    "entry=SynchroRefreshTimerIsr",
+    "loop_end=SynchroRefreshTimerIsr+0xa4",
+    "tail=SynchroRefreshTimerIsr+0x34e",
+    "return=SynchroRefreshTimerIsr+0x36e"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "entry",
+      "cycles": 9,
+      "cycles_lo": 7,
+      "cycles_hi": 11
+    },
+    {
+      "name": "loop_end",
+      "cycles": 232,
+      "cycles_lo": 207,
+      "cycles_hi": 326
+    },
+    {
+      "name": "tail",
+      "cycles": 247,
+      "cycles_lo": 220,
+      "cycles_hi": 344
+    },
+    {
+      "name": "return",
+      "cycles": 269,
+      "cycles_lo": 238,
+      "cycles_hi": 375
+    },
+    {
+      "name": "mark_end",
+      "cycles": 289,
+      "cycles_lo": 256,
+      "cycles_hi": 397
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "1": {
+    "wrapper": {
+      "bl": 4,
+      "FETCH_STALL": 0,
+      "INSNS": 2,
+      "ldr": 5
+    },
+    "integer-loop": {
+      "stmdb": 10,
+      "FETCH_STALL": 0,
+      "INSNS": 143,
+      "ldr": 56,
+      "mov": 4,
+      "add": 6,
+      "str": 53,
+      "sub": 9,
+      "sxth": 8,
+      "mla": 4,
+      "sdiv": 24,
+      "mls": 4,
+      "ldrh": 4,
+      "cbz": 16,
+      "adds": 8,
+      "cmp": 4,
+      "bne": 13
+    },
+    "mode-and-fp": {
+      "ldrh": 2,
+      "FETCH_STALL": 0,
+      "INSNS": 8,
+      "ldr": 1,
+      "cmp": 3,
+      "bne": 9
+    },
+    "tail": {
+      "ldrh": 4,
+      "FETCH_STALL": 0,
+      "INSNS": 12,
+      "ldr": 2,
+      "adds": 1,
+      "udiv": 6,
+      "mls": 1,
+      "strh": 2,
+      "sub": 1,
+      "str": 4,
+      "mov": 1
+    },
+    "return-wrapper": {
+      "ldmia": 16,
+      "FETCH_STALL": 0,
+      "INSNS": 3,
+      "b": 4
+    }
+  },
+  "129": {
+    "wrapper": {
+      "bl": 4,
+      "FETCH_STALL": 0,
+      "INSNS": 2,
+      "ldr": 5
+    },
+    "integer-loop": {
+      "stmdb": 10,
+      "FETCH_STALL": 0,
+      "INSNS": 143,
+      "ldr": 56,
+      "mov": 4,
+      "add": 6,
+      "str": 53,
+      "sub": 9,
+      "sxth": 8,
+      "mla": 4,
+      "sdiv": 24,
+      "mls": 4,
+      "ldrh": 4,
+      "cbz": 16,
+      "adds": 8,
+      "cmp": 4,
+      "bne": 13
+    },
+    "mode-and-fp": {
+      "ldrh": 2,
+      "FETCH_STALL": 0,
+      "INSNS": 43,
+      "ldr": 3,
+      "cmp": 2,
+      "bne": 1,
+      "vmov": 9,
+      "vldr": 12,
+      "vcvt": 6,
+      "vdiv": 32,
+      "vmul": 6,
+      "vcmpe": 18,
+      "vmrs": 18,
+      "bls": 1,
+      "vselgt": 1,
+      "ble": 5,
+      "bpl": 2,
+      "vfma": 3,
+      "it": 1,
+      "vmovpl": 3,
+      "vstr": 2
+    },
+    "motion-integration": {
+      "vldr": 4,
+      "FETCH_STALL": 0,
+      "INSNS": 17,
+      "vcvt": 6,
+      "ldr": 3,
+      "vfma": 3,
+      "vmov": 3,
+      "sdiv": 6,
+      "mls": 1,
+      "subs": 1,
+      "str": 6,
+      "add": 1,
+      "b": 4
+    },
+    "step-output": {
+      "ldrh": 2,
+      "FETCH_STALL": 0,
+      "INSNS": 11,
+      "cmp": 2,
+      "bne": 1,
+      "ldrd": 3,
+      "subs": 1,
+      "ble": 4,
+      "beq": 4,
+      "movs": 1,
+      "str": 2,
+      "b": 4
+    },
+    "tail": {
+      "ldrh": 4,
+      "FETCH_STALL": 0,
+      "INSNS": 12,
+      "ldr": 2,
+      "adds": 1,
+      "udiv": 6,
+      "mls": 1,
+      "strh": 2,
+      "sub": 1,
+      "str": 4,
+      "mov": 1
+    },
+    "return-wrapper": {
+      "ldmia": 16,
+      "FETCH_STALL": 0,
+      "INSNS": 3,
+      "b": 4
+    }
+  }
+}

@@ -42,13 +42,17 @@ export QB_WS=${QB_WS:-$DEFAULT_WS}
     "$QB/start.c" "$HERE/main.c" "$SOURCE" -o "$BUILD/benchmark.elf" -lm
 arm-none-eabi-objdump -h -d "$BUILD/benchmark.elf" > "$BUILD/disassembly.txt"
 arm-none-eabi-nm -n "$BUILD/benchmark.elf" > "$BUILD/symbols.txt"
-QB_PC_TRACE="$BUILD/benchmark.pcs" "$QB/run_fast.sh" "$BUILD/benchmark.elf" "$BUILD/benchmark"
+if [[ ${QB_DEVICE_CHECK:-0} == 1 ]]; then
+    "$QB/run_fast.sh" "$BUILD/benchmark.elf" "$BUILD/benchmark"
+else
+    QB_PC_TRACE="$BUILD/benchmark.pcs" "$QB/run_fast.sh" "$BUILD/benchmark.elf" "$BUILD/benchmark"
+    python3 "$QB/count.py" "$BUILD/benchmark.elf" - "$BUILD/benchmark.out" \
+        --cpu "$ARCH" --ws "$QB_WS" --pc-trace "$BUILD/benchmark.pcs" \
+        --flamegraph "$BUILD/flamegraph.html" > "$BUILD/replayed.json"
+    cmp "$BUILD/benchmark.json" "$BUILD/replayed.json"
+fi
 grep -q '^# motion audits passed' "$BUILD/benchmark.out"
-python3 "$QB/count.py" "$BUILD/benchmark.elf" - "$BUILD/benchmark.out" \
-    --cpu "$ARCH" --ws "$QB_WS" --pc-trace "$BUILD/benchmark.pcs" \
-    --flamegraph "$BUILD/flamegraph.html" > "$BUILD/replayed.json"
-cmp "$BUILD/benchmark.json" "$BUILD/replayed.json"
 python3 "$QB/report.py" "$BUILD/benchmark.json" --mhz "$MHZ" \
     --title "drDRO ISR: $LABEL" --elf "$BUILD/benchmark.elf" \
     --compiler "$("$QB_CC" --version | head -1) $QB_CFLAGS" --output "$BUILD/report.md"
-printf 'Wrote %s/flamegraph.html and report.md\n' "$BUILD"
+printf 'Wrote %s/benchmark.json and report.md\n' "$BUILD"

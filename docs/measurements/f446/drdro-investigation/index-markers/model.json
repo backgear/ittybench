@@ -1,0 +1,18 @@
+{
+  "sample": 128,
+  "functions": [],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "mark_end",
+      "cycles": 614,
+      "cycles_lo": 548,
+      "cycles_hi": 779
+    }
+  ]
+}

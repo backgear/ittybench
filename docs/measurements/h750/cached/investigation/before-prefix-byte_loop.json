@@ -1,0 +1,49 @@
+{
+  "sample": 1,
+  "board": "h750",
+  "group": null,
+  "group_sample": 1,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134221408,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134221412,
+      "kind": "hbreak"
+    },
+    {
+      "name": "byte_loop",
+      "pc": 134223298,
+      "kind": "hbreak"
+    }
+  ],
+  "functions": [
+    "byte_loop=memcpy+0xe"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "image_verified": false,
+  "first_hit": true,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "byte_loop",
+      "cycles": 87
+    },
+    {
+      "name": "mark_end",
+      "cycles": 28989
+    }
+  ]
+}

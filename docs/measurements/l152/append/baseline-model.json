@@ -1,0 +1,81 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append",
+    "Append+0x24c"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append",
+      "cycles": 2322
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 5976
+    },
+    {
+      "name": "Append",
+      "cycles": 49910
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53326
+    },
+    {
+      "name": "Append",
+      "cycles": 53444
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53531
+    },
+    {
+      "name": "Append",
+      "cycles": 53565
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 57191
+    },
+    {
+      "name": "Append",
+      "cycles": 57240
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 59858
+    },
+    {
+      "name": "Append",
+      "cycles": 62846
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66420
+    },
+    {
+      "name": "Append",
+      "cycles": 66538
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66625
+    },
+    {
+      "name": "Append",
+      "cycles": 66659
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 76579
+    },
+    {
+      "name": "mark_end",
+      "cycles": 77458
+    }
+  ]
+}

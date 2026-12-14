@@ -1,4 +1,7 @@
-"""Small, deliberately approximate STM32F411 timing model; see TIMING.md."""
+"""Small, deliberately approximate STM32F411 timing model.
+
+See docs/cycle_model_comparison.md.
+"""
 import re
 
 FLASH_END = 0x10000000  # includes QEMU's zero-based image and STM32 flash alias

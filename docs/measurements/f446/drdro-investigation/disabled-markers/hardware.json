@@ -1,0 +1,37 @@
+{
+  "sample": 0,
+  "board": "f446",
+  "group": "disabled",
+  "group_sample": 0,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134218572,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134218576,
+      "kind": "hbreak"
+    }
+  ],
+  "functions": [],
+  "scope": null,
+  "scope_end": null,
+  "image_verified": true,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "mark_end",
+      "cycles": 418
+    }
+  ]
+}

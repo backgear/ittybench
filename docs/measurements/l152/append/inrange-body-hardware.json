@@ -1,0 +1,76 @@
+{
+  "sample": 0,
+  "functions": [
+    "InRange",
+    "InRange+0xae"
+  ],
+  "scope": "Append",
+  "scope_end": "Append+0x24c",
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append#1",
+      "cycles": 49923
+    },
+    {
+      "name": "InRange#1",
+      "cycles": 50157
+    },
+    {
+      "name": "InRange+0xae#1",
+      "cycles": 50638
+    },
+    {
+      "name": "InRange#1",
+      "cycles": 52722
+    },
+    {
+      "name": "InRange+0xae#1",
+      "cycles": 53203
+    },
+    {
+      "name": "Append+0x24c#1",
+      "cycles": 53207
+    },
+    {
+      "name": "Append#7",
+      "cycles": 66080
+    },
+    {
+      "name": "InRange#7",
+      "cycles": 66314
+    },
+    {
+      "name": "InRange+0xae#7",
+      "cycles": 66795
+    },
+    {
+      "name": "InRange#7",
+      "cycles": 74736
+    },
+    {
+      "name": "InRange+0xae#7",
+      "cycles": 75217
+    },
+    {
+      "name": "InRange#7",
+      "cycles": 75309
+    },
+    {
+      "name": "InRange+0xae#7",
+      "cycles": 75790
+    },
+    {
+      "name": "Append+0x24c#7",
+      "cycles": 75794
+    }
+  ]
+}

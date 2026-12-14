@@ -1,0 +1,155 @@
+{
+  "sample": 1,
+  "functions": [
+    "Plan",
+    "CopyPlan",
+    "Append",
+    "MotionSqrt"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "Plan",
+      "cycles": 18,
+      "cycles_lo": 15,
+      "cycles_hi": 21
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 51,
+      "cycles_lo": 47,
+      "cycles_hi": 56
+    },
+    {
+      "name": "Append",
+      "cycles": 933,
+      "cycles_lo": 837,
+      "cycles_hi": 1294
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 1554,
+      "cycles_lo": 1238,
+      "cycles_hi": 2169
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 1908,
+      "cycles_lo": 1489,
+      "cycles_hi": 2644
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 2196,
+      "cycles_lo": 1700,
+      "cycles_hi": 3025
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 2609,
+      "cycles_lo": 1989,
+      "cycles_hi": 3585
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 2906,
+      "cycles_lo": 2204,
+      "cycles_hi": 3982
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 3125,
+      "cycles_lo": 2370,
+      "cycles_hi": 4267
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 5278,
+      "cycles_lo": 3884,
+      "cycles_hi": 7186
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 5566,
+      "cycles_lo": 4095,
+      "cycles_hi": 7567
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 5943,
+      "cycles_lo": 4367,
+      "cycles_hi": 8072
+    },
+    {
+      "name": "Append",
+      "cycles": 6156,
+      "cycles_lo": 4523,
+      "cycles_hi": 8353
+    },
+    {
+      "name": "Append",
+      "cycles": 6559,
+      "cycles_lo": 4784,
+      "cycles_hi": 8919
+    },
+    {
+      "name": "Append",
+      "cycles": 6648,
+      "cycles_lo": 4853,
+      "cycles_hi": 9030
+    },
+    {
+      "name": "Append",
+      "cycles": 7071,
+      "cycles_lo": 5135,
+      "cycles_hi": 9618
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 7575,
+      "cycles_lo": 5469,
+      "cycles_hi": 10322
+    },
+    {
+      "name": "Append",
+      "cycles": 7788,
+      "cycles_lo": 5625,
+      "cycles_hi": 10603
+    },
+    {
+      "name": "Append",
+      "cycles": 8209,
+      "cycles_lo": 5895,
+      "cycles_hi": 11196
+    },
+    {
+      "name": "Append",
+      "cycles": 8298,
+      "cycles_lo": 5964,
+      "cycles_hi": 11307
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 8587,
+      "cycles_lo": 6134,
+      "cycles_hi": 11726
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 9259,
+      "cycles_lo": 6614,
+      "cycles_hi": 12630
+    },
+    {
+      "name": "mark_end",
+      "cycles": 10041,
+      "cycles_lo": 7348,
+      "cycles_hi": 13716
+    }
+  ]
+}

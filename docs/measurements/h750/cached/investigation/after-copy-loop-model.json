@@ -1,0 +1,537 @@
+{
+  "sample": 1,
+  "functions": [
+    "copy_loop=CopyPlan+0xa",
+    "copy_loop_end=CopyPlan+0x30"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 58,
+      "cycles_lo": 54,
+      "cycles_hi": 63
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 75,
+      "cycles_lo": 70,
+      "cycles_hi": 87
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 92,
+      "cycles_lo": 86,
+      "cycles_hi": 111
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 109,
+      "cycles_lo": 102,
+      "cycles_hi": 135
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 126,
+      "cycles_lo": 118,
+      "cycles_hi": 159
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 143,
+      "cycles_lo": 134,
+      "cycles_hi": 183
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 160,
+      "cycles_lo": 150,
+      "cycles_hi": 207
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 177,
+      "cycles_lo": 166,
+      "cycles_hi": 231
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 194,
+      "cycles_lo": 182,
+      "cycles_hi": 255
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 211,
+      "cycles_lo": 198,
+      "cycles_hi": 279
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 228,
+      "cycles_lo": 214,
+      "cycles_hi": 303
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 245,
+      "cycles_lo": 230,
+      "cycles_hi": 327
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 262,
+      "cycles_lo": 246,
+      "cycles_hi": 351
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 279,
+      "cycles_lo": 262,
+      "cycles_hi": 375
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 296,
+      "cycles_lo": 278,
+      "cycles_hi": 399
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 313,
+      "cycles_lo": 294,
+      "cycles_hi": 423
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 330,
+      "cycles_lo": 310,
+      "cycles_hi": 447
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 347,
+      "cycles_lo": 326,
+      "cycles_hi": 471
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 364,
+      "cycles_lo": 342,
+      "cycles_hi": 495
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 381,
+      "cycles_lo": 358,
+      "cycles_hi": 519
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 398,
+      "cycles_lo": 374,
+      "cycles_hi": 543
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 415,
+      "cycles_lo": 390,
+      "cycles_hi": 567
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 432,
+      "cycles_lo": 406,
+      "cycles_hi": 591
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 449,
+      "cycles_lo": 422,
+      "cycles_hi": 615
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 466,
+      "cycles_lo": 438,
+      "cycles_hi": 639
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 483,
+      "cycles_lo": 454,
+      "cycles_hi": 663
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 500,
+      "cycles_lo": 470,
+      "cycles_hi": 687
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 517,
+      "cycles_lo": 486,
+      "cycles_hi": 711
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 534,
+      "cycles_lo": 502,
+      "cycles_hi": 735
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 551,
+      "cycles_lo": 518,
+      "cycles_hi": 759
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 568,
+      "cycles_lo": 534,
+      "cycles_hi": 783
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 585,
+      "cycles_lo": 550,
+      "cycles_hi": 807
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 602,
+      "cycles_lo": 566,
+      "cycles_hi": 831
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 619,
+      "cycles_lo": 582,
+      "cycles_hi": 855
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 636,
+      "cycles_lo": 598,
+      "cycles_hi": 879
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 653,
+      "cycles_lo": 614,
+      "cycles_hi": 903
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 670,
+      "cycles_lo": 630,
+      "cycles_hi": 927
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 687,
+      "cycles_lo": 646,
+      "cycles_hi": 951
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 704,
+      "cycles_lo": 662,
+      "cycles_hi": 975
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 721,
+      "cycles_lo": 678,
+      "cycles_hi": 999
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 738,
+      "cycles_lo": 694,
+      "cycles_hi": 1023
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 755,
+      "cycles_lo": 710,
+      "cycles_hi": 1047
+    },
+    {
+      "name": "copy_loop_end",
+      "cycles": 769,
+      "cycles_lo": 724,
+      "cycles_hi": 1067
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9266,
+      "cycles_lo": 6621,
+      "cycles_hi": 12637
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9283,
+      "cycles_lo": 6637,
+      "cycles_hi": 12661
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9300,
+      "cycles_lo": 6653,
+      "cycles_hi": 12685
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9317,
+      "cycles_lo": 6669,
+      "cycles_hi": 12709
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9334,
+      "cycles_lo": 6685,
+      "cycles_hi": 12733
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9351,
+      "cycles_lo": 6701,
+      "cycles_hi": 12757
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9368,
+      "cycles_lo": 6717,
+      "cycles_hi": 12781
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9385,
+      "cycles_lo": 6733,
+      "cycles_hi": 12805
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9402,
+      "cycles_lo": 6749,
+      "cycles_hi": 12829
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9419,
+      "cycles_lo": 6765,
+      "cycles_hi": 12853
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9436,
+      "cycles_lo": 6781,
+      "cycles_hi": 12877
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9453,
+      "cycles_lo": 6797,
+      "cycles_hi": 12901
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9470,
+      "cycles_lo": 6813,
+      "cycles_hi": 12925
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9487,
+      "cycles_lo": 6829,
+      "cycles_hi": 12949
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9504,
+      "cycles_lo": 6845,
+      "cycles_hi": 12973
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9521,
+      "cycles_lo": 6861,
+      "cycles_hi": 12997
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9538,
+      "cycles_lo": 6877,
+      "cycles_hi": 13021
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9555,
+      "cycles_lo": 6893,
+      "cycles_hi": 13045
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9572,
+      "cycles_lo": 6909,
+      "cycles_hi": 13069
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9589,
+      "cycles_lo": 6925,
+      "cycles_hi": 13093
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9606,
+      "cycles_lo": 6941,
+      "cycles_hi": 13117
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9623,
+      "cycles_lo": 6957,
+      "cycles_hi": 13141
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9640,
+      "cycles_lo": 6973,
+      "cycles_hi": 13165
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9657,
+      "cycles_lo": 6989,
+      "cycles_hi": 13189
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9674,
+      "cycles_lo": 7005,
+      "cycles_hi": 13213
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9691,
+      "cycles_lo": 7021,
+      "cycles_hi": 13237
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9708,
+      "cycles_lo": 7037,
+      "cycles_hi": 13261
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9725,
+      "cycles_lo": 7053,
+      "cycles_hi": 13285
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9742,
+      "cycles_lo": 7069,
+      "cycles_hi": 13309
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9759,
+      "cycles_lo": 7085,
+      "cycles_hi": 13333
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9776,
+      "cycles_lo": 7101,
+      "cycles_hi": 13357
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9793,
+      "cycles_lo": 7117,
+      "cycles_hi": 13381
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9810,
+      "cycles_lo": 7133,
+      "cycles_hi": 13405
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9827,
+      "cycles_lo": 7149,
+      "cycles_hi": 13429
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9844,
+      "cycles_lo": 7165,
+      "cycles_hi": 13453
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9861,
+      "cycles_lo": 7181,
+      "cycles_hi": 13477
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9878,
+      "cycles_lo": 7197,
+      "cycles_hi": 13501
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9895,
+      "cycles_lo": 7213,
+      "cycles_hi": 13525
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9912,
+      "cycles_lo": 7229,
+      "cycles_hi": 13549
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9929,
+      "cycles_lo": 7245,
+      "cycles_hi": 13573
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9946,
+      "cycles_lo": 7261,
+      "cycles_hi": 13597
+    },
+    {
+      "name": "copy_loop",
+      "cycles": 9963,
+      "cycles_lo": 7277,
+      "cycles_hi": 13621
+    },
+    {
+      "name": "copy_loop_end",
+      "cycles": 9977,
+      "cycles_lo": 7291,
+      "cycles_hi": 13641
+    },
+    {
+      "name": "mark_end",
+      "cycles": 10041,
+      "cycles_lo": 7348,
+      "cycles_hi": 13716
+    }
+  ]
+}

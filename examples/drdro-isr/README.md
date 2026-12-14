@@ -71,8 +71,24 @@ All builds use `-Os`, no LTO. The shipping firmware uses `-Ofast`.
   not ITCM, and omits dual issue. QEMU's `0x20000000` code is a logical AXI-SRAM
   proxy, **not** a proposed H723 DTCM execution address.
 
-The M3 and M4F reports convert cycles at 100 MHz. All targets keep the same
-synthetic motion inputs. The models are not hardware-calibrated or WCET bounds.
-See [`../../harness/TIMING.md`](../../harness/TIMING.md) for exact cost/cache
+The QEMU M3 and M4F reports convert cycles at 100 MHz; the L152 hardware record
+uses its actual 32 MHz clock. All targets keep the same synthetic motion inputs.
+The models are not hardware-calibrated or WCET bounds.
+See [the cycle-model comparison](../../docs/cycle_model_comparison.md) for cost/cache
 assumptions. `QB_WS`, `QB_TOOLCHAIN`, `QB_QEMU`, and `QB_TIMEOUT` work as described
 in the main README; one `QB_WS` override applies to all selected cores.
+
+[`TIMINGS.md`](TIMINGS.md) records measured, estimated, and estimated upper cycles
+for the L152 and F446, with an automated ST-LINK/GDB rerun. Variable-latency costs
+aim to lean slightly high, but none of these profiles models the load/store bus.
+Consequently `memcpy` and other memory-heavy regions can underestimate; even an
+estimated upper bound can miss hardware. A conservative arithmetic allowance is
+not a guarantee for the whole ISR or its SRAM traffic.
+
+[`MISMATCH.md`](MISMATCH.md) shows how to probe arbitrary ISR PCs in a named
+scenario, including the RAM software-breakpoint support. The F446 probes localize
+its conservative error to the encoder and FP sections. The historical replay-only
+SRAM-fetch experiment explains most of the saved L152 underestimate without a
+fitted scale factor. The current default M3 model also accounts for SRAM fetches,
+using a separate sequential-fetch and contention proxy; the saved comparisons
+retain their original model revision.

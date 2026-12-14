@@ -1,0 +1,135 @@
+{
+  "sample": 0,
+  "functions": [
+    "Plan",
+    "CopyPlan",
+    "MotionSqrt",
+    "IntSqrtNorm"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Plan",
+      "cycles": 18
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 38
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 8529
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 8655
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 11968
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 12094
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 14937
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 15063
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 18780
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 18906
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 21921
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 22047
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 23794
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 23920
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 25466
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 29604
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 33731
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 37848
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 41557
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 41683
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 44527
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 44653
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 48746
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 48872
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 61683
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 61809
+    },
+    {
+      "name": "MotionSqrt",
+      "cycles": 70336
+    },
+    {
+      "name": "IntSqrtNorm",
+      "cycles": 70462
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 76646
+    },
+    {
+      "name": "mark_end",
+      "cycles": 77458
+    }
+  ]
+}

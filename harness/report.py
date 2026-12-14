@@ -6,6 +6,11 @@ import json
 import math
 from pathlib import Path
 
+try:
+    from .device.compare import POLICY
+except ImportError:  # Standalone script invocation.
+    from device.compare import POLICY
+
 
 def render(groups, *, mhz=32, budget_ms=10, title='Cortex-M3 benchmark', provenance='', budget_match=None):
     if not groups or not math.isfinite(mhz) or mhz <= 0 or not math.isfinite(budget_ms) or budget_ms <= 0:
@@ -54,6 +59,7 @@ def render(groups, *, mhz=32, budget_ms=10, title='Cortex-M3 benchmark', provena
         '**QEMU instruction trace with model(s) ' + ', '.join(models) + ', not hardware timing.**',
         'No interrupts, peripheral contention, or foreground scheduling delays are modeled.',
         'The upper column is the largest modeled sample, not a WCET guarantee.', '',
+        POLICY, '',
         '| Region | Samples | Mean estimated cycles | Modeled cycle range | Largest upper estimate (ms) |',
         '|---|---:|---:|---:|---:|', *rows, *memory, '',
         ('Budget comparison: regions containing `' + budget_match + '`.' if budget_match else 'Budget comparison: all regions.'),

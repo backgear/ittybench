@@ -1,0 +1,61 @@
+{
+  "sample": 1,
+  "board": "h750",
+  "group": "disabled",
+  "group_sample": 1,
+  "placements": [
+    {
+      "name": "mark_begin",
+      "pc": 134219216,
+      "kind": "hbreak"
+    },
+    {
+      "name": "mark_end",
+      "pc": 134219220,
+      "kind": "hbreak"
+    },
+    {
+      "name": "after_div",
+      "pc": 603979912,
+      "kind": "hbreak"
+    }
+  ],
+  "functions": [
+    "after_div=SynchroRefreshTimerIsr+0x80"
+  ],
+  "scope": null,
+  "scope_end": null,
+  "image_verified": false,
+  "first_hit": true,
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": false,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "values": {
+        "r4": 603980740.0,
+        "r10": 0.0
+      }
+    },
+    {
+      "name": "after_div",
+      "cycles": 84,
+      "values": {
+        "r4": 0.0,
+        "r10": 3.0
+      }
+    },
+    {
+      "name": "mark_end",
+      "cycles": 241,
+      "values": {
+        "r4": 63.0,
+        "r10": 0.0
+      }
+    }
+  ]
+}

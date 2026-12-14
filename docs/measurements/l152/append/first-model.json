@@ -1,0 +1,39 @@
+{
+ "random-short-retarget-after": {
+  "min": 54174,
+  "max": 54174,
+  "mean": 54174.0,
+  "n": 1,
+  "cycles": {
+   "ws": 1,
+   "min_lo": 66801,
+   "max_hi": 82919,
+   "mean_lo": 66801.0,
+   "mean_hi": 82919.0,
+   "mean_est": 77458.0,
+   "mean_flash_stall": 6035.0
+  },
+  "series": [
+   [
+    54174,
+    66801,
+    77458,
+    82919
+   ]
+  ],
+  "profile": {
+   "__divdf3": 24740,
+   "__muldf3": 7027,
+   "__aeabi_dadd": 6760,
+   "__nedf2": 5451,
+   "__aeabi_cdcmple": 1194,
+   "Append": 1104,
+   "CopyPlan": 1026,
+   "InRange": 910,
+   "Plan": 909,
+   "__aeabi_cdrcmple": 861,
+   "MotionSqrt": 704,
+   "__unorddf2": 408
+  }
+ }
+}

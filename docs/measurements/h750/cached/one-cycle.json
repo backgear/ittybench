@@ -1,0 +1,76 @@
+{
+  "method": "One cycle per QEMU executed instruction; no additional costs; unmodified cached H750 samples",
+  "overhead_subtracted": false,
+  "rows": [
+    {
+      "fixture": "before",
+      "group": "random-short-retarget-before",
+      "samples": 256,
+      "hardware_mean": 29773.3359375,
+      "one_cycle_mean": 11966.4453125,
+      "error_percent": -59.808180925308854,
+      "overestimated_samples": 0,
+      "maximum_observed_cycles_per_instruction": 2.507571271466035
+    },
+    {
+      "fixture": "after",
+      "group": "random-short-retarget-after",
+      "samples": 256,
+      "hardware_mean": 8038.5234375,
+      "one_cycle_mean": 3802.77734375,
+      "error_percent": -52.693086319685186,
+      "overestimated_samples": 0,
+      "maximum_observed_cycles_per_instruction": 2.296382054992764
+    },
+    {
+      "fixture": "drdro",
+      "group": "disabled",
+      "samples": 64,
+      "hardware_mean": 208.796875,
+      "one_cycle_mean": 168,
+      "error_percent": -19.539025667888946,
+      "overestimated_samples": 0,
+      "maximum_observed_cycles_per_instruction": 1.8928571428571428
+    },
+    {
+      "fixture": "drdro",
+      "group": "fractional-sync",
+      "samples": 64,
+      "hardware_mean": 265.84375,
+      "one_cycle_mean": 202.28125,
+      "error_percent": -23.909721405901024,
+      "overestimated_samples": 0,
+      "maximum_observed_cycles_per_instruction": 1.5376884422110553
+    },
+    {
+      "fixture": "drdro",
+      "group": "index-accelerate-cap",
+      "samples": 64,
+      "hardware_mean": 334.015625,
+      "one_cycle_mean": 228.90625,
+      "error_percent": -31.468400617486083,
+      "overestimated_samples": 0,
+      "maximum_observed_cycles_per_instruction": 1.5108225108225108
+    },
+    {
+      "fixture": "drdro",
+      "group": "negative-jog",
+      "samples": 64,
+      "hardware_mean": 311.671875,
+      "one_cycle_mean": 223.015625,
+      "error_percent": -28.44538025768286,
+      "overestimated_samples": 0,
+      "maximum_observed_cycles_per_instruction": 1.5777777777777777
+    },
+    {
+      "fixture": "drdro",
+      "group": "jog-stop",
+      "samples": 64,
+      "hardware_mean": 303.375,
+      "one_cycle_mean": 218.890625,
+      "error_percent": -27.848166460651008,
+      "overestimated_samples": 0,
+      "maximum_observed_cycles_per_instruction": 1.4954954954954955
+    }
+  ]
+}

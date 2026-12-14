@@ -1,0 +1,50 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append+0x7e",
+    "Append+0x82"
+  ],
+  "scope": "Append",
+  "calls": [
+    1,
+    7
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append#1",
+      "cycles": 49930
+    },
+    {
+      "name": "Append+0x7e#1",
+      "cycles": 50162
+    },
+    {
+      "name": "Append+0x82#1",
+      "cycles": 50648
+    },
+    {
+      "name": "Append+0x24c#1",
+      "cycles": 53217
+    },
+    {
+      "name": "Append#7",
+      "cycles": 66099
+    },
+    {
+      "name": "Append+0x7e#7",
+      "cycles": 66331
+    },
+    {
+      "name": "Append+0x82#7",
+      "cycles": 66817
+    },
+    {
+      "name": "Append+0x24c#7",
+      "cycles": 75819
+    }
+  ]
+}

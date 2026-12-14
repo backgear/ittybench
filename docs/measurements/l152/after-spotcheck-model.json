@@ -1,0 +1,143 @@
+{
+  "sample": 0,
+  "functions": [
+    "CopyPlan",
+    "CopyPlan+0x3e",
+    "Append",
+    "Append+0x24c"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 38,
+      "cycles_lo": 34,
+      "cycles_hi": 42
+    },
+    {
+      "name": "CopyPlan+0x3e",
+      "cycles": 804,
+      "cycles_lo": 759,
+      "cycles_hi": 1062
+    },
+    {
+      "name": "Append",
+      "cycles": 2322,
+      "cycles_lo": 2061,
+      "cycles_hi": 2669
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 5976,
+      "cycles_lo": 5175,
+      "cycles_hi": 6588
+    },
+    {
+      "name": "Append",
+      "cycles": 49910,
+      "cycles_lo": 43148,
+      "cycles_hi": 53300
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53326,
+      "cycles_lo": 46056,
+      "cycles_hi": 56959
+    },
+    {
+      "name": "Append",
+      "cycles": 53444,
+      "cycles_lo": 46161,
+      "cycles_hi": 57088
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 53531,
+      "cycles_lo": 46236,
+      "cycles_hi": 57182
+    },
+    {
+      "name": "Append",
+      "cycles": 53565,
+      "cycles_lo": 46267,
+      "cycles_hi": 57219
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 57191,
+      "cycles_lo": 49354,
+      "cycles_hi": 61112
+    },
+    {
+      "name": "Append",
+      "cycles": 57240,
+      "cycles_lo": 49400,
+      "cycles_hi": 61164
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 59858,
+      "cycles_lo": 51597,
+      "cycles_hi": 63990
+    },
+    {
+      "name": "Append",
+      "cycles": 62846,
+      "cycles_lo": 54211,
+      "cycles_hi": 67122
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66420,
+      "cycles_lo": 57248,
+      "cycles_hi": 70955
+    },
+    {
+      "name": "Append",
+      "cycles": 66538,
+      "cycles_lo": 57352,
+      "cycles_hi": 71085
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 66625,
+      "cycles_lo": 57427,
+      "cycles_hi": 71179
+    },
+    {
+      "name": "Append",
+      "cycles": 66659,
+      "cycles_lo": 57458,
+      "cycles_hi": 71216
+    },
+    {
+      "name": "Append+0x24c",
+      "cycles": 76579,
+      "cycles_lo": 65974,
+      "cycles_hi": 81775
+    },
+    {
+      "name": "CopyPlan",
+      "cycles": 76646,
+      "cycles_lo": 66037,
+      "cycles_hi": 81846
+    },
+    {
+      "name": "CopyPlan+0x3e",
+      "cycles": 77412,
+      "cycles_lo": 66762,
+      "cycles_hi": 82866
+    },
+    {
+      "name": "mark_end",
+      "cycles": 77458,
+      "cycles_lo": 66801,
+      "cycles_hi": 82919
+    }
+  ]
+}

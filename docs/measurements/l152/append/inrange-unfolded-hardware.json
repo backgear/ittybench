@@ -1,0 +1,52 @@
+{
+  "sample": 0,
+  "functions": [
+    "Append+0x7e",
+    "Append+0x82"
+  ],
+  "scope": "Append",
+  "scope_end": "Append+0x24c",
+  "calls": [
+    1,
+    7
+  ],
+  "disable_folding": true,
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0
+    },
+    {
+      "name": "Append#1",
+      "cycles": 50014
+    },
+    {
+      "name": "Append+0x7e#1",
+      "cycles": 50246
+    },
+    {
+      "name": "Append+0x82#1",
+      "cycles": 50732
+    },
+    {
+      "name": "Append+0x24c#1",
+      "cycles": 53304
+    },
+    {
+      "name": "Append#7",
+      "cycles": 66200
+    },
+    {
+      "name": "Append+0x7e#7",
+      "cycles": 66432
+    },
+    {
+      "name": "Append+0x82#7",
+      "cycles": 66918
+    },
+    {
+      "name": "Append+0x24c#7",
+      "cycles": 75945
+    }
+  ]
+}

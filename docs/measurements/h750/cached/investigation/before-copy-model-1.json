@@ -1,0 +1,47 @@
+{
+  "sample": 1,
+  "functions": [
+    "copy1_before=Plan+0x18",
+    "copy1_after=Plan+0x1c",
+    "copy2_before=Plan+0x166",
+    "copy2_after=Plan+0x16a"
+  ],
+  "events": [
+    {
+      "name": "mark_begin",
+      "cycles": 0,
+      "cycles_lo": 0,
+      "cycles_hi": 0
+    },
+    {
+      "name": "copy1_before",
+      "cycles": 48,
+      "cycles_lo": 45,
+      "cycles_hi": 52
+    },
+    {
+      "name": "copy1_after",
+      "cycles": 5505,
+      "cycles_lo": 4820,
+      "cycles_hi": 6871
+    },
+    {
+      "name": "copy2_before",
+      "cycles": 30593,
+      "cycles_lo": 22923,
+      "cycles_hi": 40646
+    },
+    {
+      "name": "copy2_after",
+      "cycles": 36050,
+      "cycles_lo": 27698,
+      "cycles_hi": 47465
+    },
+    {
+      "name": "mark_end",
+      "cycles": 36102,
+      "cycles_lo": 27744,
+      "cycles_hi": 47524
+    }
+  ]
+}
